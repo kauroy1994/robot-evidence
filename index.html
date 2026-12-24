@@ -142,13 +142,13 @@ tabs('agents',[['MCP inspection','The harness calls an inspection tool through t
 <div class="krPaper" aria-live="polite"><small id="krStage"></small><span class="krHeadline" id="krTitle"></span><p id="krReason"></p><div id="krAnswers"></div></div></div>
 <h3>How much information must a receiver keep?</h3>
 <p>Fix one recovery request. Each admissible violation counts once. Support for the original assumption blocks recovery. Change the number of possible events and the threshold to explore Proposition 1.</p>
-<div class="krCols"><div class="krPaper"><label>Possible event IDs · n <output id="knOut"></output><input type="range" min="1" max="12" value="6" id="kn"></label><label>Required violations · k <output id="kkOut"></output><input type="range" min="1" max="6" value="4" id="kk"></label>
+<div class="krCols"><div class="krPaper"><label>Possible event IDs · n <output id="knOut"></output><input type="range" min="1" max="12" value="6" id="kn" aria-label="Possible event IDs"></label><label>Required violations · k <output id="kkOut"></output><input type="range" min="1" max="6" value="4" id="kk" aria-label="Required violations"></label>
 <p id="kClasses"></p><details><summary>Why must the sets stay distinct?</summary><p>Take two different sets below threshold. Pick an event present only in the first, swapping the names if needed. Extend the second to k − 1 events without that event. Add this same extension to both. Only the first reaches k. Any summary that had merged the sets would give the same answer to both.</p></details></div>
 <div class="krDark" aria-live="polite"><small>Minimum fixed-length storage · one scope</small><span class="krHeadline" id="kBits"></span><div id="kRail" class="krRail" aria-hidden="true"></div><p id="kFormula"></p><p class="krNote">Each teal segment groups sets of a given size. Amber adds two states, threshold reached and recovery blocked. Bits exclude the ID dictionary and records needed for audit. Validation must stay fixed and additions may overlap arbitrarily.</p></div></div>
 <h3>Can a copy limit replace observation IDs?</h3>
 <p>Proposition 2 applies when all groupings consistent with the limit are possible, no contrary report exists and every other check passes. Each group below represents one possible acquisition.</p>
-<div class="krCols"><div class="krPaper"><label>Reports per event, at most · B <output id="kbOut"></output><input type="range" id="kb" min="1" max="4" value="3"></label><label>Required events · k <output id="ktOut"></output><input type="range" id="kt" min="1" max="4" value="3"></label><label>Received reports · m <output id="kmOut"></output><input type="range" id="km" min="0" max="16" value="6"></label><button id="kEdge">Test the first sufficient count</button></div>
-<div class="krDark" aria-live="polite"><small>Fewest possible distinct observations</small><span class="krHeadline" id="kMin"></span><div class="krTiles" id="kPacked" aria-hidden="true"></div><p id="kBound"></p><p class="krNote">The groups pack reports as tightly as the cap allows. A certificate concerns this request only. The receiver still cannot infer overlap with another agent’s reports.</p></div></div></section>
+<div class="krCols"><div class="krPaper"><label>Reports per event, at most · B <output id="kbOut"></output><input type="range" id="kb" aria-label="Maximum reports per event" min="1" max="4" value="3"></label><label>Required events · k <output id="ktOut"></output><input type="range" id="kt" aria-label="Required events" min="1" max="4" value="3"></label><label>Received reports · m <output id="kmOut"></output><input type="range" id="km" aria-label="Received reports" min="0" max="16" value="6"></label><button id="kEdge">Test the first sufficient count</button></div>
+<div class="krDark" aria-live="polite"><small>Fewest possible distinct observations</small><span class="krHeadline" id="kMin"></span><div class="krTiles" id="kPacked" aria-hidden="true"></div><p id="kBound"></p><p class="krNote">Each bar is one report. Adjacent groups alternate colors. The groups pack reports as tightly as the cap allows. A certificate concerns this request only. The receiver still cannot infer overlap with another agent’s reports.</p></div></div></section>
 <script>
 (()=>{
 const at=id=>document.getElementById(id), put=(id,x)=>at(id).textContent=x;
@@ -157,7 +157,7 @@ const modes=[
  ['Validated acquisitions','Rule error','The missing distinction is visible','Counting reports would still admit both histories. Counting acquisitions now separates the two decisions. Repeated delivery of E17 contributes one observation.',['E17','E18'],['E17','E17'],1,0],
  ['Local record + incoming E18','Proposition 1 · overlap','Equal counts diverge after exchange','Each receiver starts with one violation. Adding E18 brings A to two distinct events. For B, E18 is already present. A local count answers the first question but cannot answer the next.',['E17','E18'],['E18','E18'],1,0],
  ['Two violations + one addition','Proposition 1 · conflict','Support overrides the threshold','Both histories already qualify. A receives a contrary observation. B receives another violation. Only A enters the blocked state, which persists as long as accepted evidence can only grow.',['E17','E18','E19 +'],['E17','E18','E19 −'],0,1],
- ['Both reached threshold · remove E17','Outside the guarantee','Retraction requires the original sets','Both histories had the same reached state. Removing E17 leaves A with one event and B with two. A summary that discarded the IDs at threshold cannot undo this update.',['× E17','E18'],['× E17','E18','E19'],0,1]
+ ['Both reached threshold · remove E17','Outside the guarantee','The reached state cannot undo a removal','Both histories had the same reached state. Removing E17 leaves A with one event and B with two. A summary that discarded the IDs at threshold cannot undo this update.',['× E17','E18'],['× E17','E18','E19'],0,1]
 ];
 function display(i){
  const [label,stage,title,why,x,y,a,b]=modes[i];
@@ -172,7 +172,7 @@ function bits(){
  const n=val('kn');at('kk').max=n;const k=val('kk'),sizes=[1];
  for(let i=1;i<k;i++)sizes.push(sizes[i-1]*(n-i+1)/i);
  const count=sizes.reduce((a,b)=>a+b,0)+2;
- put('kClasses','Below threshold, keep each set containing 0 through '+(k-1)+' violations. '+(k===1?'Only the empty set remains.':'Equal sizes may hide different members.'));
+ put('kClasses',k===1?'Only the empty set lies below threshold.':'Below threshold, keep each set of fewer than '+k+' violations. Equal sizes may hide different members.');
  put('kBits',count+' states · '+Math.ceil(Math.log2(count))+' bits');
  at('kRail').innerHTML=[...sizes,2].map((x,i)=>'<i style="flex:'+x+'" title="'+(i===k?'Reached and blocked':i+' events · '+x+' sets')+'"></i>').join('');
  put('kFormula',sizes.join(' + ')+' + 2 = '+count+' states. Round log₂('+count+') up to the next whole bit if needed.');
@@ -181,7 +181,7 @@ function bound(){
  const B=val('kb'),k=val('kt'),m=val('km'),min=Math.ceil(m/B),cap=B*(k-1);
  put('kMin',min+' guaranteed · '+(m>cap?'Review':'Hold'));
  at('kPacked').innerHTML=Array.from({length:m},(_,i)=>'<i class="'+(Math.floor(i/B)%2?'alt':'')+'" style="--delay:'+(.035*i)+'s;margin-left:'+(i%B===0?8:0)+'px"></i>').join('');
- put('kBound',(k-1)+' prior events can explain at most '+cap+' reports. '+m+(m>cap?' > ':' ≤ ')+B+' × ('+k+' − 1). The first sufficient count is '+(cap+1)+'.');
+ put('kBound',(k-1)+' prior event'+(k===2?'':'s')+' can explain at most '+cap+' reports. '+m+(m>cap?' > ':' ≤ ')+B+' × ('+k+' − 1). The first sufficient count is '+(cap+1)+'.');
 }
 for(const id of ['kn','kk'])at(id).oninput=bits;
 for(const id of ['kb','kt','km'])at(id).oninput=bound;
@@ -260,13 +260,13 @@ el('threshold').onchange=sweep;el('copies').onchange=el('copyK').onchange=copySw
 <label for="hRule"> &nbsp; Compare with &nbsp;</label><select id="hRule"><option value="count_reports">Count reports</option><option value="ignore_attempt">Ignore attempt</option><option value="always_both">Always use both</option><option value="majority">Majority vote</option><option value="hold_incomplete">Hold without refresh</option></select>
 <div aria-live="polite"><div class="duo" id="hCompare"></div><p id="hWhy"></p></div>
 <details><summary>What the 6,480 policy decisions measure</summary><p>Six rules × six conditions × 180 states. Each decision selects a stored trajectory or holds. These are offline replays. Two current acquisition IDs carry the same estimate and load notice. The current pair shares an estimate. A third record reverses both flags in the conflict condition. The two IDs do not establish independent sensing. The selector requests alignment above 2 mm absolute estimated offset and bracing on advance load notice. A refresh supplies a valid pair before motion. Every rule enforces revocation and veto. A hold means no insertion was attempted.</p></details><h3 id="matrix">4. Compare all 36 replay conditions</h3>
-<p>Choose a cell to inspect it against the evidence rule. Each number counts completed insertions across 180 starting states. <b>Early</b> means the rule selected an action before corroboration or despite conflict. A hold leaves the robot stationary.</p>
+<p>Choose a cell to inspect it against the evidence rule. Each number counts completed insertions across 180 starting states. <b>†</b> marks a rule that made all 180 selections prematurely. In the stale condition, only 30 of those 180 selections completed the insertion. A hold means no motion was selected.</p>
 <div class="krTable" role="region" tabindex="0" aria-label="Complete policy replay matrix"><table><thead><tr><th>Rule</th><th>Current</th><th>Stale</th><th>Copy</th><th>Conflict</th><th>Revoked</th><th>Veto</th></tr></thead><tbody id="hMatrix"></tbody></table></div>
 <p class="krNote">↻ indicates a fresh pair in every state. Hold indicates 180 withheld decisions. Gray cells contain no attempted insertions. The six rules share the same veto and approval checks.</p>
 <div id="hInspect" class="krPaper" aria-live="polite"></div>
 <h3 id="refresh">5. What if fresh evidence arrives too late?</h3>
 <div class="krCols"><div class="krPaper"><small>Appendix E.5 · Analytical sensitivity</small>
-<label>Timely replacement pairs <output id="hPairs"></output><input type="range" min="0" max="180" step="1" value="31" id="hTimely"></label>
+<label>Timely replacement pairs <output id="hPairs"></output><input type="range" min="0" max="180" step="1" value="31" id="hTimely" aria-label="Timely replacement pairs"></label>
 <div class="krButtons"><button id="hTie">Tie at 30</button><button id="hCross">First gain</button><button id="hEvery">All arrive</button></div>
 <p class="krNote">Keep the physical state fixed. Each timely pair selects a recorded success. Otherwise the receiver holds. This calculation varies availability, without modeling elapsed time or adding trials.</p></div>
 <div class="krPaper" aria-live="polite"><small>Completed insertions / 180</small><div class="row">Wait for a pair <b id="hDone"></b></div><div class="krBar"><div id="hRate"></div></div>
@@ -304,8 +304,8 @@ for(const [m,label] of Object.entries(methodNames)){
   const v=rules[m][c],btn=document.createElement('button');
   btn.dataset.method=m;btn.dataset.condition=c;
   btn.dataset.status=v.held?'hold':v.premature?'early':'ok';
-  btn.textContent=v.held?'Hold':v.success+(v.refresh?' ↻':v.premature?' early':'');
-  btn.setAttribute('aria-label',label+' · '+condition+' · '+btn.textContent);
+  btn.textContent=v.held?'Hold':v.success+(v.refresh?' ↻':v.premature?' †':'');
+  btn.setAttribute('aria-label',label+' · '+condition+' · '+(v.held?'180 holds':v.success+' completed'+(v.premature?', 180 premature':v.refresh?', 180 refreshed':'')));
   btn.onclick=()=>{q('Case').value=c;q('Rule').value=m==='full'?({replay:'ignore_attempt',contradiction:'majority',duplicate:'count_reports'})[c]||'always_both':m;replay();inspect(m,c)};
   row.insertCell().append(btn);
  }
@@ -314,7 +314,7 @@ function timing(){
  const d=+q('Timely').value;
  q('Pairs').textContent=d+' / 180';q('Done').textContent=d;
  q('Rate').style.width=100*d/180+'%';
- q('Delta').textContent=(180-d)+' holds. '+(d===30?'Tied with ignoring attempt identity.':Math.abs(d-30)+(d>30?' more':' fewer')+' completions than ignoring attempt identity.')+' No premature decisions when waiting.';
+ q('Delta').textContent=(180-d)+' holds. '+(d===30?'Tied with ignoring attempt identity.':Math.abs(d-30)+(d>30?' more':' fewer')+(Math.abs(d-30)===1?' completion':' completions')+' than ignoring attempt identity.')+' No premature decisions when waiting.';
 }
 q('Timely').oninput=timing;
 for(const [id,num] of [['Tie',30],['Cross',31],['Every',180]])q(id).onclick=()=>{q('Timely').value=num;timing()};
