@@ -258,8 +258,8 @@ main .explain{max-width:none;color:#143f3d;line-height:1.53;padding:14px 18px;bo
 /* Simulation and policy replay */
 #pilot .duo{gap:var(--gap);margin:18px 0 20px}
 #pilot .duo h3{font-size:clamp(22px,2vw,28px);margin:0 0 12px}
-#pilot .duo:first-of-type{align-items:center}
-#pilot .duo:first-of-type>div:first-child{padding:8px 0}
+#pilot>.duo:first-of-type{align-items:center}
+#pilot>.duo:first-of-type>div:first-child{padding:8px 0}
 #pilot .board{padding:var(--space)}
 #pilot .board svg{max-height:235px;margin:0 auto 14px}
 #pilot .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;color:#d9e6ed}
@@ -399,7 +399,7 @@ main .explain{max-width:none;color:#143f3d;line-height:1.53;padding:14px 18px;bo
  #pilot .nums{font-size:12px}
  #pilot .board{padding:14px 10px}
  #pilot .board svg{font-size:18px}
- #pilot .duo:first-of-type>div:first-child{padding:0}
+ #pilot>.duo:first-of-type>div:first-child{padding:0}
  .route,#mapView .route{grid-template-columns:1fr;gap:22px;padding:20px}
  .route li{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 15px;gap:12px}
  .route li+li:after,#mapView li+li:after{content:'↓';top:-24px;left:calc(50% - 12px);width:24px;font-size:18px}
@@ -448,6 +448,48 @@ main .explain{max-width:none;color:#143f3d;line-height:1.53;padding:14px 18px;bo
  #dots{grid-template-columns:repeat(16,1fr)}
  #control .flowgrid small{font-size:10px;letter-spacing:.02em}
 }
+/* Keep anchor destinations and keyboard focus clear of the trace bar. */
+#machine,#machine .part,#gateBar,#gateBar>div{scroll-margin-block-start:90px}
+#machine :is(input,select),#gateBar input{scroll-margin-block-start:110px}
+#logicSvg .off{opacity:.67}
+header small{font-size:11px;letter-spacing:.065em;text-wrap:pretty}
+header small span{display:block;color:#526675;margin-top:2px}
+#pilot #hCompare{align-items:stretch}
+#pilot .compare{font-variant-numeric:tabular-nums}
+#pilot .compare strong{display:inline-block;line-height:1.28;margin-top:4px}
+#control .row>small{letter-spacing:.065em}
+#pilot .krTable tr.mobileResult{display:none}
+#hInspect{scroll-margin-top:18px}
+#hInspect .outcomeSet dl{margin:0}
+#results tbody tr[aria-current=true]{background:#e1f1eb;color:#075f51;font-weight:650}
+#sensitivity .metric .row{gap:6px 10px}
+@media(min-width:731px) and (max-width:940px){
+ #machine,#machine .part,#gateBar,#gateBar>div{scroll-margin-block-start:130px}
+ #logicSvg text{font-size:17px}
+ #machine .part>strong{min-height:26px}
+}
+@media(min-width:611px) and (max-width:820px){
+ #preservation .krCols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sensitivity .metric .row{flex-direction:column;align-items:start}
+}
+@media(max-width:730px){
+ #pilot .krTable tbody tr.mobileResult{display:block;border:0;padding:0;margin:0;background:transparent}
+ #pilot .krTable tbody tr.mobileResult td{display:block;background:#e1efe9;color:#16453f;padding:13px 15px;margin:6px 0 14px;font-size:14px;text-align:left;border-radius:10px;text-wrap:pretty}
+ #pilot .krTable tr.mobileResult td:before{display:none}
+ #pilot .krTable tr.mobileResult a{display:block;font-weight:620;margin-top:6px;text-underline-offset:3px}
+ #machine,#machine .part,#gateBar,#gateBar>div{scroll-margin-block-start:12px}
+ #control .row>small{font-size:11px;letter-spacing:.05em}
+ #control .readout:has(+ #machine .current),#control .readout:has(~ #gateBar .current){position:sticky;top:0;grid-template-columns:auto 1fr;align-items:center}
+ #control .readout:has(~ * .current) :is(#moreObs,#flipLimit){display:none}
+ #control .readout:has(~ * .current) :is(#walk,#traceText){grid-column:auto;flex:auto;min-width:0;font-size:13px}
+ #control .readout:has(~ * .current) #walk{min-width:98px}
+ #machine .part.current,#gateBar>div.current{scroll-margin-top:120px}
+}
+@media(max-width:380px){
+ header small{font-size:10px;letter-spacing:.04em}
+ .stage .row:first-child{padding-inline:7px}
+ #pilot .krPaper .row{font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){main :is(button,.btn){transition:none}}
 </style>
 <nav id="siteNav" aria-label="Research companion">
@@ -492,7 +534,7 @@ main .explain{max-width:none;color:#143f3d;line-height:1.53;padding:14px 18px;bo
  matchMedia('(max-width:980px)').addEventListener('change',()=>showMenu(false));
 })();
 </script>
-<main><header><div><small>Knowledge representation in physical AI &nbsp; / &nbsp; Research companion</small><h1>What must survive <em style="color:#98183b">evidence sharing?</em></h1><p>Two robots each report one observation. Did they witness two events, or did one forward the other’s report? Their counts alone cannot tell a controller whether recovery is justified.</p><div class="krButtons"><a class="btn" href="#preservation">Compare histories ↓</a><a class="btn" style="background:#123848" href="#control">Explore Figure 1 ↓</a></div></div>
+<main><header><div><small>Knowledge representation in physical&nbsp;AI<span>Research companion</span></small><h1>What must survive <em style="color:#98183b">evidence sharing?</em></h1><p>Two robots each report one observation. Did they witness two events, or did one forward the other’s report? Their counts alone cannot tell a controller whether recovery is justified.</p><div class="krButtons"><a class="btn" href="#preservation">Compare histories ↓</a><a class="btn" style="background:#123848" href="#control">Explore Figure 1 ↓</a></div></div>
 
 <div class="stage">
 <div class="row"><span class="cue">● &nbsp; R17 &nbsp; / &nbsp; INSERTION STUDY</span><button id="pause">Pause motion</button></div>
@@ -658,7 +700,8 @@ el('count').textContent=reports.length+' reports · '+n+' distinct motion event'
 checks.forEach(x=>x.onchange=render);render();
 const data=[['Complete graph',0,128],['No observation ID',300,98],['No attempt',320,0],['No version',320,0],['No authorization',320,0],['Pooled evidence',1152,0]];
 data.forEach(([name,f,r],i)=>{el('field').add(new Option(name,i));el('rows').insertAdjacentHTML('beforeend','<tr><td>'+name+'</td><td>'+f+'</td><td>'+r+'</td></tr>')});
-function results(){let i=+el('field').value,[name,f,r]=data[i];el('fp').textContent=f.toLocaleString('en-US');el('tp').textContent=r+' / 128';el('bad').style.width=f/1152*100+'%';el('good').style.width=r/128*100+'%';el('why').textContent=['All distinctions required by the policy remain available.','Two reports can be copies. Three qualifying reports require at least two observations under the one-copy limit.','An older attempt can look identical to the current one.','A different procedure version can look identical to the requested one.','An unauthorized issuer can look identical to an authorized one.','Pooling discards attempt, version and issuer authorization. Every eligible input then has an ineligible counterpart.'][i];const mixed=[0,9,92,92,92,44][i];el('boundInfo').textContent=mixed+' mixed groups · Minimum total errors M = '+(128-r)+' · Unavoidable holds W = '+(128-r)+'. '+(i===1?'The direct rule counts reports and makes 300 false admissions. Holding only ambiguous groups avoids all 300 and retains 98 eligible requests.':i?'Each eligible request shares its visible record with an ineligible request.':'All labels can be recovered from the visible record.')}
+function results(){let i=+el('field').value,[name,f,r]=data[i];
+[...el('rows').rows].forEach((row,j)=>row.setAttribute('aria-current',String(i===j)));el('fp').textContent=f.toLocaleString('en-US');el('tp').textContent=r+' / 128';el('bad').style.width=f/1152*100+'%';el('good').style.width=r/128*100+'%';el('why').textContent=['All distinctions required by the policy remain available.','Two reports can be copies. Three qualifying reports require at least two observations under the one-copy limit.','An older attempt can look identical to the current one.','A different procedure version can look identical to the requested one.','An unauthorized issuer can look identical to an authorized one.','Pooling discards attempt, version and issuer authorization. Every eligible input then has an ineligible counterpart.'][i];const mixed=[0,9,92,92,92,44][i];el('boundInfo').textContent=mixed+' mixed groups · Minimum total errors M = '+(128-r)+' · Unavoidable holds W = '+(128-r)+'. '+(i===1?'The direct rule counts reports and makes 300 false admissions. Holding only ambiguous groups avoids all 300 and retains 98 eligible requests.':i?'Each eligible request shares its visible record with an ineligible request.':'All labels can be recovered from the visible record.')}
 el('field').value=1;el('field').onchange=results;results();
 </script><section id="sensitivity"><small>Study 3 &nbsp; / &nbsp; Overlapping evidence</small><h2>Can robots merge counts?</h2><p>Two receivers each hold a subset of six possible observations. Compare all 4,096 ordered pairs of subsets. Each report indicates motion and all local checks pass. Change the number of distinct observations required for review.</p>
 <div class="fieldLine"><label for="threshold">Required observations</label><select id="threshold"><option>2</option><option >3</option><option selected>4</option></select></div>
@@ -674,7 +717,7 @@ function sweep(){
  const size=x=>x.toString(2).split('1').length-1;
  for(let a=0;a<64;a++)for(let b=0;b<64;b++){
  let yes=size(a|b)>=k;n+=+yes;fp+=+(!yes&&size(a)+size(b)>=k);fn+=+(yes&&Math.max(size(a),size(b))<k)}
- el('extra').textContent=fp;el('lost').textContent=fn;el('sum').style.width=100*fp/4096+'%';el('max').style.width=100*fn/4096+'%';
+ el('extra').textContent=fp.toLocaleString('en-US');el('lost').textContent=fn.toLocaleString('en-US');el('sum').style.width=100*fp/4096+'%';el('max').style.width=100*fn/4096+'%';
  el('correct').textContent=n.toLocaleString('en-US')+' eligible pairs · '+(4096-n).toLocaleString('en-US')+' ineligible pairs. Exact merging makes zero errors at all three thresholds.';}
 function copySweep(){const m=+el('copies').value,k=+el('copyK').value;
 const [total,w]=[[[671,0],[171,0],[21,0],[1,0]],[[8080,0],[2248,486],[304,145],[16,11]],[[36975,0],[10611,3094],[1485,899],[81,66]],[[110960,0],[32352,10677],[4608,3058],[256,221]]][m-1][k-1];
@@ -731,6 +774,16 @@ const methodNames={full:'Evidence rule',ignore_attempt:'Ignore attempt',count_re
 const caseNames={clean:'Current',replay:'Stale',duplicate:'Copy',contradiction:'Conflict',approval_revoked:'Revoked',veto:'Veto'};
 function inspect(m,c){
  const r=rules[m][c],ref=rules.full[c];
+ const matrix=q('Matrix');
+ matrix.querySelector('.mobileResult')?.remove();
+ const selected=matrix.querySelector('button[data-method="'+m+'"][data-condition="'+c+'"]');
+ if(selected){
+  const row=document.createElement('tr'),cell=row.insertCell(),link=document.createElement('a');
+  row.className='mobileResult';cell.colSpan=7;
+  cell.textContent=caseNames[c]+' reports · '+methodNames[m]+' completed '+r.success+' of 180'+(m==='full'?'.':' compared with '+ref.success+' for the evidence rule.')+' '+r.held+' held · '+r.premature+' premature.';
+  link.href='#hInspect';link.textContent='See full comparison ↓';cell.append(link);
+  selected.closest('tr').after(row);
+ }
  const stats=(title,v)=>'<div class="outcomeSet"><strong>'+title+'</strong><dl>'+[[v.success,'Completed'],[180-v.held-v.success,'Failed'],[v.held,'Held'],[v.premature,'Premature'],[v.refresh,'Refreshed']].map(([n,key])=>'<div><dt>'+key+'</dt><dd>'+n+'</dd></div>').join('')+'</dl></div>';
  q('Inspect').innerHTML='<small>'+caseNames[c]+' reports</small>'+stats(methodNames[m],r)+(m==='full'?'':stats('Evidence rule',ref))+'<p class="krNote">Selected motions · '+r.align+' realignments · '+r.brace+' braces · '+r.probe_contact+' states with probe contact</p>';
  for(const x of q('Matrix').querySelectorAll('button'))x.setAttribute('aria-pressed',x.dataset.method===m&&x.dataset.condition===c);
@@ -743,7 +796,7 @@ for(const [m,label] of Object.entries(methodNames)){
   btn.dataset.status=v.held?'hold':v.premature?'early':'ok';
   btn.textContent=v.held?'Hold':v.success+(v.refresh?' ↻':v.premature?' †':'');
   btn.setAttribute('aria-label',label+' · '+condition+' · '+(v.held?'180 holds':v.success+' completed'+(v.premature?', 180 premature':v.refresh?', 180 refreshed':'')));
-  btn.onclick=()=>{q('Case').value=c;q('Rule').value=m==='full'?({replay:'ignore_attempt',contradiction:'majority',duplicate:'count_reports'})[c]||'always_both':m;replay();inspect(m,c)};
+  btn.onclick=()=>{q('Case').value=c;q('Rule').value=m==='full'?({replay:'ignore_attempt',contradiction:'majority',duplicate:'count_reports'})[c]||'always_both':m;replay(false);inspect(m,c)};
   const cell=row.insertCell();cell.dataset.label=condition;cell.append(btn);
  }
 }
@@ -757,12 +810,12 @@ function timing(){
 q('Timely').oninput=timing;
 for(const [id,num] of [['Tie',30],['Cross',31],['Every',180]])q(id).onclick=()=>{q('Timely').value=num;timing()};
 timing();
-function replay(){
-const c=q('Case').value;inspect(q('Rule').value,c);
+function replay(updateSelection=true){
+const c=q('Case').value;if(updateSelection)inspect(q('Rule').value,c);
 q('Compare').innerHTML=['full',q('Rule').value].map(k=>{let v=rules[k][c];return '<div class="compare"><small>'+(k==='full'?'Evidence rule':q('Rule').selectedOptions[0].textContent)+'</small><br><strong>'+v.success+' / 180 completed</strong><div class="barH"><div style="width:'+100*v.success/180+'%"></div></div>'+v.premature+' premature · '+v.refresh+' refreshed · '+v.held+' held<br>'+v.align+' realignments · '+v.brace+' braces</div>'}).join('');
 q('Why').textContent=({duplicate:'The count-reports rule selects a successful trajectory in all 180 cases before the evidence threshold is met.',replay:'The earlier attempt reverses both disturbance flags. Ignoring the attempt succeeds in only 30 states. A fresh pair restores the current flags.',clean:'All six rules complete every insertion on current evidence. Selecting interventions from current reports saves 60 realignments and 90 braces compared with always using both.',contradiction:'A third record disputes the pair. Majority voting proceeds despite the contradiction. The evidence rule holds.',veto:'All rules honor the controller veto by design.',approval_revoked:'All rules enforce the loss of tool approval before motion.'})[c];
 }
-q('Case').onchange=()=>{q('Rule').value=({duplicate:'count_reports',replay:'ignore_attempt',clean:'always_both',contradiction:'majority'})[q('Case').value]||'always_both';replay()};q('Rule').onchange=replay;update();replay()
+q('Case').onchange=()=>{q('Rule').value=({duplicate:'count_reports',replay:'ignore_attempt',clean:'always_both',contradiction:'majority'})[q('Case').value]||'always_both';replay()};q('Rule').onchange=()=>replay();update();replay()
 })();
 </script><footer><div>A Knowledge Representation Framework for Secure and Robust Control and Recovery in Physical AI<br>Supported by MIND Lab, The University of Alabama</div><a href="#">Back to top ↑</a></footer></main>
 <script>
