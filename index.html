@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interactive KR Framework · MIND Lab</title>
+
+
 <style>
 *{box-sizing:border-box}body{margin:0;color:#20222a;background:#f8f8f5;font:16px/1.5 system-ui,sans-serif;--red:#991938;--teal:#056957}main,nav,footer{width:min(1140px,92%);margin:auto}nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}nav,footer{padding:20px 0;border-bottom:1px solid #d7d6d0}a{color:inherit;text-underline-offset:4px}nav strong{letter-spacing:.06em}b,nav strong,small{color:var(--red)}small,.mono{font:600 12px/1.5 monospace;letter-spacing:.11em;text-transform:uppercase}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.04em;margin:14px 0}h1{font-size:clamp(44px,5.4vw,78px)}h2{font-size:clamp(32px,3.6vw,52px)}h3{font-size:31px}p{max-width:68ch;color:#53565c}header,.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}header{padding:44px 0 36px}header p{font-size:19px}.btn,button{display:inline-block;font:600 15px system-ui;color:#222;background:white;padding:12px 18px;border:1px solid #cccac6;cursor:pointer;text-decoration:none;border-radius:6px}button:hover,.btn:hover{border-color:var(--red)}.btn,button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:white}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 45% 60%,#e6e4e0,#f8f8f5 67%)}svg{width:100%;display:block}.robot{mix-blend-mode:multiply}.beam{animation:scan 3.2s ease-in-out infinite alternate}.socket{animation:move 4s infinite}.plug{animation:insert 4s infinite}.wire{stroke-dasharray:6 6;animation:flow 1.4s linear infinite}@keyframes scan{to{transform:translateY(85px)}}@keyframes insert{0%,100%{transform:translateX(-36px)}42%{transform:translateX(0)}65%,80%{transform:translateX(21px)}}@keyframes move{0%,42%,100%{transform:translateX(0)}65%,80%{transform:translateX(21px)}}@keyframes flow{to{stroke-dashoffset:-48}}section{padding:42px 0;border-top:1px solid #cececb}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0}.panel{background:white;border:1px solid #dbdbd6;border-radius:12px;overflow:hidden}.panel .grid{grid-template-columns:1.45fr 1fr;gap:0;align-items:stretch}.graph{padding:22px;background:radial-gradient(#e6e6e6 .85px,transparent 1px) 0 0/16px 16px;display:grid;align-content:center}.result{background:#232630;color:white;padding:27px}.result p{color:#e1e1e8;min-height:72px}.result label{display:block;font-size:15px;padding:6px 0}input{accent-color:#6cdbc2;width:17px;height:17px;vertical-align:middle;margin-right:10px}.hold{color:#ffcca0}.ok{color:#91ead0}#reason{margin-bottom:22px}select{padding:9px;border:1px solid #ccc;background:white;color:#20222a;font:inherit;border-radius:5px}.metric{padding:24px;margin:16px 0;background:white;border:1px solid #dededb;border-radius:9px}.track{height:14px;background:#e8e9e5;margin-top:14px;border-radius:3px;overflow:hidden}.track div{height:100%;background:var(--red);transition:width .5s}.metric:last-child .track div{background:var(--teal)}footer{font-size:13px;padding-bottom:40px}#pause{background:transparent;border:none;font-size:13px;padding:5px 0;text-decoration:underline}summary{cursor:pointer}details{margin-top:20px}td,th{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid #ddd}table{width:100%;font-size:14px;border-collapse:collapse}.still *{animation-play-state:paused!important;transition:none!important}@media(max-width:780px){header,.grid,.panel .grid{grid-template-columns:1fr;gap:18px}.panel .grid{gap:0}.graph{padding:5px}header,section{padding:26px 0}.hero{max-width:500px;margin:auto}.result p{min-height:0}button{padding:10px}nav{gap:6px}}
 </style>
@@ -36,6 +38,417 @@
  #siteNav #studyLinks a{font-size:14px}
  #siteNav .repo{min-height:44px}
 }
+</style>
+<style>
+body{background:#f6f5f1;--red:#98183b;color:#172532}nav{padding:18px 0}header{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:3%;padding:36px 0}header p{font-size:17px}header h1{font-size:clamp(45px,5.6vw,76px);line-height:1.01}header small{letter-spacing:.06em}button,.btn{border-radius:30px;transition:transform .2s,background .2s}button:hover,.btn:hover{transform:translateY(-2px)}.stage{background:radial-gradient(ellipse at 55% 46%,#264758,#0b1826 76%);border-radius:22px;box-shadow:0 18px 40px #081e3021;color:white;overflow:hidden;isolation:isolate}.stage svg{font:14px monospace}.stage .row{padding:12px 18px;background:#ffffff09;gap:8px}.stage button{background:#213545;color:white;font-size:13px;border-color:#ffffff35;padding:9px 14px}.stage button[aria-pressed=true]{background:#99efd8;color:#092534}.stage #pause{color:#d5e7ee;padding:5px 0}.stage .cue{font:13px monospace;color:#acf9e3}.stage b{color:#ffb6bc}#rigPlug,#rigSocket,#spanEnd{transition:transform .7s cubic-bezier(.25,.9,.28,1)}.stage .wire{animation-duration:2.5s}.flash{animation:pop .5s ease-out}@keyframes pop{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}.swipe{animation:swipe 4s ease-in-out infinite alternate}@keyframes swipe{to{transform:translateX(275px)}}#control{margin-top:15px}#control h3{margin-top:36px}.circuit{margin:20px 0;background:#101f30;border-radius:15px;color:white;overflow:hidden}.circuit svg{font:15px system-ui;max-height:220px}.circuit>div{padding:16px 22px;background:#ffffff0b;font-size:15px}.circuit b{color:#91ead0}.tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:15px 0}.tiles i{aspect-ratio:1;border-radius:3px;background:#0b7a68;animation:pop .45s backwards}.tiles .blocked{background:repeating-linear-gradient(135deg,#efd1d7 0 4px,#ad3554 4px 6px)}.result{background:#102438}.graph{background-color:#fcfcfa}.metric{border-radius:16px}.hero{margin:0;max-width:360px}.hero svg{max-height:240px}.hero .row{justify-content:center}.inset{display:flex;align-items:center;gap:5%;margin:26px 0}.inset>*{flex:1;min-width:0}#control .grid{gap:4%;align-items:start}#control .grid h3{margin-top:12px}#rigRoute{font:600 18px system-ui}.hot{animation:glow 1.65s ease-in-out infinite alternate}@keyframes glow{from{opacity:.5}to{opacity:1;filter:drop-shadow(0 0 6px #8bf5eb)}}@media(max-width:780px){header,.grid,#control .grid{grid-template-columns:1fr;gap:16px}.inset{display:block}.stage .row{padding:12px}.stage button{padding:8px 10px}.stage .cue{font-size:11px}.hero{margin:auto}.tabs button{font-size:13px}.circuit svg{min-height:110px}header h1{max-width:15ch}}
+</style>
+<style>
+header h1{font-size:clamp(39px,4.65vw,65px)!important;max-width:17ch!important}
+.krCols,.krIndex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+.krIndex{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #c8c7bf;margin:0;padding:23px 0}
+.krIndex a{display:block;text-decoration:none;padding:0 16px;border-left:2px solid #a8b6b4;font-size:15px;color:#47515b}
+.krIndex a:hover{border-color:var(--red)}.krIndex b{display:block;margin-bottom:4px;font-size:17px}
+.krPaper,.krDark{border-radius:18px;padding:clamp(16px,2.1vw,28px);background:#fff;border:1px solid #dadad4;min-width:0}
+.krDark{background:radial-gradient(ellipse at top right,#274554,#0f202e);color:#fff;border:0}
+.krDark small,.krDark b,.krDark output{color:#94eed6}.krDark p{color:#d6e2ea}.krDark h3{color:white}
+.krButtons{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.krButtons button{font-size:14px}
+.krHeadline{font:clamp(24px,2.25vw,34px)/1.12 Georgia,serif;display:block;margin:12px 0;letter-spacing:-.025em}
+.krRow{border-top:1px solid #b3c5cc42;padding:15px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.krRow span,.krTag{font:600 14px monospace;display:inline-block;padding:8px;border-radius:7px;letter-spacing:0}
+.krRow span{border:1px solid #8bc0d2;color:#e7f2f7;background:#294859}.krRow strong{margin-left:auto}
+.krRow span.krRepeat{border:1px dashed #fac37b;color:#ffdaa9;background:#60391770}.krRow span.krBad{color:#fff;background:#a3294a;border-color:#ffb1ba}
+.krTag{background:#e1efec;color:#056957}.krTag[data-stop=true]{color:#912640;background:#fce8ec}
+.krRail{display:flex;gap:5px;margin:10px 0 22px}.krRail i{background:#538a91;min-width:0;height:20px;border-radius:4px}
+.krRail i:nth-child(odd){background:#8bedd3}.krRail i:last-child{background:#f9bf6d}
+.krDark label,.krPaper label{display:block;margin:12px 0;font-weight:500}.krDark input,.krPaper input{width:100%;accent-color:#ba3157;cursor:pointer;display:block;margin:13px 0}
+.krDark input{accent-color:#83ebcf}.krDark output,.krPaper output{font-weight:700;float:right}
+.krDark .krNote,.krNote{font-size:14px;line-height:1.5}.krNote{color:#596067}
+.krTiles{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0}.krTiles i{height:18px;width:10px;border-radius:3px;background:#95ead5}.krTiles i.alt{background:#ffc173}
+.krTable{overflow:auto;background:white;border-radius:13px;border:1px solid #d7d9d5;margin:16px 0}
+.krTable table{min-width:650px;font-variant-numeric:tabular-nums}.krTable th,.krTable td{padding:10px;text-align:center;border-bottom:1px solid #edece7}.krTable th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
+#pilot .krTable button{font-size:14px;background:#e7f3ee;color:var(--teal);border:1px solid transparent;padding:8px 10px;border-radius:7px;white-space:nowrap}
+#pilot .krTable button[data-status=hold]{background:#eef0f3;color:#424e5a}#pilot .krTable button[data-status=early]{background:#fae5e9;color:#98183b}
+#pilot .krTable button[aria-pressed=true],#pilot .krTable button:hover{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.krBar{height:15px;border-radius:5px;background:#dae5e4;overflow:hidden;margin:8px 0 18px}.krBar div{background:#087360;height:100%;transition:width .3s}.krBar.red div{background:#ad2d4c}
+#pilot .board .krContact{border-top:1px solid #51616a;margin-top:16px;padding-top:12px}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .krRow span,body:not(.still) .krTiles i{animation:krIn .42s ease-out both;animation-delay:var(--delay,0s)}}
+@keyframes krIn{from{opacity:.05;transform:translateX(-12px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.krCols,.krIndex{grid-template-columns:1fr}.krIndex{gap:12px}.krRow strong{margin-left:0}.krRow{gap:6px}.krTable th:first-child{max-width:120px}#pilot label{display:block;margin:10px 0}}
+</style>
+<style>
+#control{padding-top:30px;scroll-margin-top:8px}#control h2{margin:8px 0}#control .lead{max-width:86ch;margin:10px 0}#control .modes{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}#control button{font-size:14px;padding:9px 14px}#control .modes button[aria-pressed=true]{background:#192d41;border-color:#192d41}#control button:focus-visible,#control input:focus-visible,#control select:focus-visible{outline:3px solid #d57928;outline-offset:3px}
+#machine{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:24px;align-items:stretch}#machine article{min-width:0;position:relative;border-radius:14px;background:white;border:1px solid #cdd4d9;--tone:#244765;box-shadow:0 4px 10px #00182e08}#machine article:nth-child(2){--tone:#07685d}#machine article:nth-child(3){--tone:#8c193b}#machine article+article:before{content:"⟶";position:absolute;left:-24px;top:46%;font-size:22px;color:#566979}
+#machine h3{background:var(--tone);color:white;display:flex;align-items:center;gap:9px;border-radius:13px 13px 0 0;margin:0;padding:14px 15px;font:650 clamp(15px,1.57vw,19px)/1.18 system-ui;letter-spacing:-.025em}#machine h3 span{font:12px monospace;color:white;border:1px solid #ffffff75;padding:4px;border-radius:5px}
+#machine .part{padding:12px 15px;border-bottom:1px solid #e6e9ed;font-size:14px}#machine .part:last-child{border:0}#machine .part>strong{display:flex;justify-content:space-between;align-items:center;color:var(--tone);margin-bottom:6px;gap:4px;font-size:15px}#machine output{font:600 12px monospace;display:block;color:#314f66;margin-top:6px;line-height:1.5}#machine label,#gateBar label{display:block;line-height:1.45;margin-top:6px}#machine select{padding:7px;width:100%;min-width:0;font-size:14px}#machine input,#gateBar input{accent-color:#007567;margin-right:5px;cursor:pointer}#machine input[type=range]{width:100%;margin:6px 0 0}#machine i{font:italic 16px Georgia}#machine .status{border-radius:6px;padding:4px 7px;background:#fbe4dc;color:#98391c;font:700 11px monospace;letter-spacing:.06em}#machine .status.pass{color:#055e53;background:#ddf5ed}#logicSvg{margin:6px auto 0;max-width:340px}#logicSvg g{transition:opacity .3s}#logicSvg .off{opacity:.39}#logicSvg text{font:600 13px system-ui}#logicSvg .wire{stroke-width:2.4}
+#gateBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;background:#12283c;padding:20px 22px;border-radius:14px;margin-top:16px;color:white;font-size:14px}#gateBar>div{position:relative;min-width:0}#gateBar>div+div:before{position:absolute;left:-29px;top:25px;content:'→';color:#91ead0;font-size:20px}#gateBar small{color:#c0d7e6;letter-spacing:.06em}#gateBar strong{display:block;color:#9bf5d8;font:600 21px/1.2 system-ui;margin:7px 0}#gateBar .stopped strong{color:#ffc19f}#gateBar span{color:#e0e9f4}#control .loop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed #647b8d;padding:15px 0;font-size:14px}#control .loop span{flex:1;min-width:210px}#sense{color:#fff;background:#07685d;border-color:#07685d}#sense:disabled{opacity:.6;cursor:default}#machine .current,#gateBar .current{box-shadow:inset 0 0 0 3px #ebad4a;border-radius:8px}#control .readout{position:sticky;top:0;z-index:4;background:#f6f5f1;padding:8px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0;color:#35465b;font-size:14px}#traceText{flex:1;min-width:200px}#control .readout button{background:#233f5c;color:white}#control details{font-size:14px}#control details p{max-width:90ch}#control .foot{font-size:13px;max-width:100%;margin:8px 0}#control .modes #restore{margin-left:auto}.stage #pause{border:0;color:#fff}#control .key{font:12px monospace;color:#6c7783}#control .mini{display:flex;gap:8px;align-items:center}#control .mini select{width:auto;flex:1}#control .mini label{margin:0}#control #runBadge{font:600 13px monospace;color:white;background:#07685d;padding:8px 13px;border-radius:20px}#control #runBadge.stop{background:#8c193b}
+@media(max-width:910px){#machine{gap:12px}#machine article+article:before{display:none}#machine .part{padding:10px}#machine h3{padding:12px 9px}#machine .part>strong{font-size:14px}}
+@media(max-width:760px){#machine,#gateBar{grid-template-columns:1fr;gap:22px}#machine article+article:before,#gateBar>div+div:before{display:block;content:'↓';left:49%;top:-26px;font-size:18px}#machine h3{font-size:18px}#machine .part{padding:13px 16px}#control .modes #restore{margin-left:0}#control .row{gap:6px}#runBadge{position:sticky;top:0}#gateBar{padding:18px}}
+</style>
+<style>
+.flowgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#304657;border-radius:14px;overflow:hidden}
+.flowgrid>div{background:#102739;color:white;padding:18px;min-width:0}.flowgrid small{color:#9bc1cc;display:block}.flowgrid strong{font-size:clamp(18px,2vw,26px);display:block;color:#8cecd6;margin-top:5px}.flowgrid .stop strong{color:#ffb9bc}.flowgrid span{font-size:14px;display:block;color:#dfebed}.flowgrid .idle strong{color:#adbdca}
+.explain{background:#e2efea;padding:14px 18px;border-left:4px solid #087063;margin:12px 0 16px;max-width:none;color:#123a38}
+.rail{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.rail b{display:inline-block;padding:6px 10px;background:#e0f1ed;color:#12554e;border-radius:5px;font:600 14px monospace}.rail b.plus{color:#8e2340;background:#f8e1e7}.rail b.unknown{background:#e2e5e8;color:#344654}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .flowgrid>div,body:not(.still) .rail b{animation:enterNode .35s ease-out both;animation-delay:var(--wait,0s)}@keyframes enterNode{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(max-width:760px){#control .readout{position:static;gap:6px}#control .readout button{padding:8px}.flowgrid{grid-template-columns:1fr 1fr}.flowgrid>div{padding:12px}}
+</style>
+<style>
+#pilot .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:24px;margin:20px 0}#pilot .board{background:#102434;color:white;border-radius:15px;padding:16px}#pilot .board svg{font:15px system-ui;fill:#e8f5fc}#pilot .board g{transition:transform .6s ease}#pilot button{margin:3px 2px;padding:9px 13px}#pilot .nums{display:flex;justify-content:space-around;gap:8px;text-align:center;font-size:13px;flex-wrap:wrap}#pilot .nums strong{display:block;font:30px Georgia;color:#9bf2d9}#pilot .compare{padding:18px;background:white;border-radius:12px;border-top:4px solid var(--teal)}#pilot .compare:last-child{border-color:var(--red)}#pilot select{max-width:100%;font-size:16px;padding:8px}#pilot .compare strong{font-size:20px}#pilot .barH{background:#e9ecee;height:8px;border-radius:4px;margin:12px 0}#pilot .barH div{height:100%;background:var(--teal);border-radius:4px;transition:width .4s}body.still #pilot *{transition:none!important}
+</style>
+<style id="layout">
+/* Shared type, rhythm and controls */
+body{--ink:#142b3c;--line:#d5dbd8;--space:clamp(16px,2vw,26px);--gap:clamp(12px,1.6vw,20px);font-variant-numeric:tabular-nums}
+main :is(h1,h2,h3,button,.btn,.krHeadline){text-wrap:balance}
+main p{line-height:1.58;max-width:82ch;text-wrap:pretty;color:#43515a;margin:12px 0 18px}
+main section{padding:clamp(36px,4.3vw,64px) 0}
+main section>:last-child,.krPaper>:last-child,.krDark>:last-child,main .metric>:last-child{margin-bottom:0}
+h2{font-size:clamp(31px,3.45vw,48px);line-height:1.1;letter-spacing:-.035em}
+h3{font-size:clamp(24px,2.2vw,32px);line-height:1.15;letter-spacing:-.027em}
+section>h3{margin:clamp(32px,3.7vw,50px) 0 12px}
+section>small,header small,.krPaper>small,.krDark>small{display:block;letter-spacing:.09em;text-wrap:balance}
+main :is(a,button,select,input,summary):focus-visible{outline:3px solid #ce7b23;outline-offset:3px}
+main :is(button,.btn){line-height:1.3;min-height:44px;transition:color .15s,background-color .15s,border-color .15s;transform:none}
+main button:hover,main .btn:hover{transform:none}
+main button:disabled{cursor:default}
+main button:not([aria-pressed=true]):not(:disabled):hover{border-color:#9f3551}
+main p a,details a,footer a{color:#8c1837;font-weight:600;text-decoration-thickness:1px}
+main select{border:1px solid #bfcacb;border-radius:8px;min-height:44px;max-width:100%;padding:9px 12px;font-weight:500;cursor:pointer}
+main input{cursor:pointer}
+main details{border:1px solid var(--line);background:#ffffff85;border-radius:12px;margin:20px 0;padding:0 var(--space);font-size:15px}
+main summary{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;padding:12px 0;color:#203e52;font-weight:600;list-style:none;line-height:1.4}
+main summary::-webkit-details-marker{display:none}
+main summary:after{content:'+';color:var(--teal);font:500 22px/1 system-ui}
+main summary:hover{color:var(--teal)}
+main details[open]{background:#fff;padding-bottom:18px}
+main details[open]>summary{border-bottom:1px solid #e2e7e6;margin-bottom:14px}
+main details[open]>summary:after{content:'−'}
+main details p:last-child{margin-bottom:0}
+main code{background:#edf2f1;padding:2px 5px;color:#164d4a;font-size:.91em;overflow-wrap:anywhere}
+main footer{width:100%;padding:26px 0 38px;border-top:1px solid #cdd3d1;border-bottom:0;color:#465763;font-size:14px;gap:12px 30px}
+footer div{max-width:80ch}
+header{gap:clamp(18px,3vw,42px);padding:clamp(32px,4vw,58px) 0}
+header .krButtons{gap:10px;margin:23px 0 0}
+header .btn{text-align:center;padding:12px 16px}
+header .btn:last-child{border-color:#123848}
+header .btn:hover{filter:brightness(1.18)}
+.krIndex{padding:24px 0;gap:24px}
+.krIndex a{padding:2px 10px 2px 18px;text-wrap:pretty}
+.stage{border-radius:18px;box-shadow:0 10px 24px #1226381a}
+.stage .row{gap:6px 10px;padding:10px 4%}
+.stage .row:first-child{border-bottom:1px solid #ffffff16}
+.stage .row:last-child{display:grid;grid-template-columns:3fr 1fr;border-top:1px solid #ffffff16;padding-block:14px}
+#presets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.stage button{padding:8px 4px;border-radius:9px;min-height:40px}
+.stage #pause{min-height:36px;text-underline-offset:3px}
+.stage #rerun{background:transparent}
+.stage svg{font-size:17px}
+.stage #rigDepth{font-weight:600}
+.stage .cue{font-size:clamp(11px,1vw,13px)}
+/* Consistent option groups */
+.tabs,#krModes,#control .modes,#hDist,#hAct,#pilot .krButtons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:22px 0 16px}
+#control .modes{margin-top:8px}
+#control .modes #restore{margin:0;color:#881435;background:transparent;border:1px dashed #b9939c}
+#formats{grid-template-columns:repeat(4,1fr)}
+#cases{grid-template-columns:repeat(6,1fr)}
+#hDist,#hAct{grid-template-columns:1fr 1fr;margin:12px 0 20px}
+#pilot .krButtons{grid-template-columns:repeat(3,1fr);margin-top:15px}
+.tabs button,#krModes button,#control .modes button,#pilot :is(#hDist,#hAct,.krButtons) button{margin:0;padding:9px 8px;border-radius:9px;min-width:0;font-size:14px;font-weight:570;line-height:1.3}
+main :is(.tabs,#krModes,#hAct,#hDist,.modes,.krButtons) button[aria-pressed=false]:hover{background:#f4e9ec;color:#831638}
+#control{margin:0;padding-top:clamp(32px,4vw,54px)}
+#control h2{margin-top:14px}
+#control .lead{max-width:82ch}
+#control #runBadge{position:static;letter-spacing:.015em}
+.scenarioHead{margin:20px 0 8px;font:600 13px system-ui;color:#354d60}
+#scenarioChoice{display:none}
+.flowgrid{gap:1px}
+.flowgrid>div{padding:16px clamp(14px,1.6vw,22px)}
+.flowgrid small{letter-spacing:.065em;color:#b8d7df}
+.flowgrid strong{font-size:clamp(20px,1.9vw,26px);line-height:1.25;margin:7px 0 4px}
+main .explain{max-width:none;color:#143f3d;line-height:1.53;padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0 20px}
+#control .readout{gap:8px 12px;border-block:1px solid var(--line);padding:12px 0;margin:18px 0}
+#control .readout button{border-radius:9px;border-color:transparent}
+#control .readout button:hover{background:#102438}
+#traceText{line-height:1.45}
+#machine article{display:flex;flex-direction:column}
+#machine .part{flex:auto;padding:15px}
+#machine h3{min-height:69px;line-height:1.18;font-size:clamp(16px,1.41vw,19px)}
+#machine .part>strong{flex-wrap:wrap;gap:6px}
+#machine .mini select{min-width:76px}
+#machine select{min-height:40px;margin-top:3px}
+#machine label:has(input[type=checkbox]),#gateBar label,.result label{display:flex;align-items:flex-start;gap:8px}
+#machine input[type=checkbox],#gateBar input,.result input{margin:2px 0;flex:0 0 17px}
+#machine output{margin-top:9px;overflow-wrap:anywhere}
+#machine .part label[for=eventB]{margin-top:13px}
+#gateBar{margin-top:20px;padding:var(--space)}
+#control .foot{margin-top:12px}
+#control .loop{padding-block:18px;gap:16px}
+#control .loop span{min-width:min(220px,100%)}
+
+/* Representations, interface roles and evidence */
+#views .inset{display:grid;grid-template-columns:1.4fr 1fr;gap:5%;margin:14px 0 28px}
+.inset .hero{order:2;justify-self:center;width:100%}
+.inset h2{margin-top:0}
+#views .formatPair{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+.sampleBox{padding:var(--space);min-width:0}
+#viewname{color:#8f1f3d;letter-spacing:.06em}
+#sample{font:14px/1.55 ui-monospace,Consolas,monospace;padding:14px;background:#f1f5f3;border:1px solid #dfe9e5;border-radius:8px}
+#tradeoff{margin-bottom:0;font-size:15px}
+.circuit{display:flex;flex-direction:column;background:radial-gradient(ellipse at top right,#213e50,#0f202e);margin:0}
+#mapView{border-radius:0}
+.route{margin:auto 0;padding:34px var(--space);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px;list-style:none}
+#mapView .route{grid-template-columns:repeat(3,minmax(0,1fr));gap:29px}
+.route li{border-radius:11px;display:flex;flex-direction:column;text-align:center;justify-content:center;gap:3px;color:#e7eff6;background:#243f53;border:1px solid #6b8b9c;position:relative;padding:18px 4px}
+.route li[aria-current]{background:#12574f;border-color:#8cecd6;color:#b3ffe8}
+.route li[aria-current]:before{position:absolute;content:'';height:9px;width:9px;background:#99f5d9;top:-5px;left:calc(50% - 4px);border-radius:100%;box-shadow:0 0 12px #83eac7}
+.route li+li:after{position:absolute;content:'→';left:-37px;width:36px;color:#94efdb;font-size:22px;line-height:1}
+#mapView li+li:after{left:-30px;width:29px}
+.route strong{font:650 16px/1.4 system-ui}
+.route span{font-size:14px;color:#e1edf4}
+.circuit>div{background:#08152266;border-top:1px solid #dceef21f;text-wrap:pretty;padding:15px var(--space);color:#e1ebf2}
+#chain>div{text-align:center}
+#lab .graph{padding:12px}
+#lab .result{padding:var(--space)}
+#lab .result p{color:#e1eaf0;margin:10px 0 18px}
+#count{color:#a3e8db;letter-spacing:.06em}
+#status{border-bottom:1px solid #ffffff36;margin-bottom:10px}
+#lab .result label{padding:8px 0;cursor:pointer}
+#lab .panel+p,.krNote,#sensitivity details+p{font-size:14px;color:#4c5c69;max-width:none}
+.krCols{gap:var(--gap);margin:20px 0 0}
+.krDark,.krPaper,.metric,#pilot .compare,.panel{border-radius:15px}
+.krDark p,.krDark .krNote{color:#dbeaf1}
+.krDark,.krPaper{padding:var(--space)}
+#krHist{margin:18px 0}
+#krAnswers{margin-top:18px}
+#krAnswers .krTag{margin:4px 4px 0 0}
+.krPaper label{margin:16px 0 10px;font-weight:600;color:#263c4b}
+.krPaper label:first-child{margin-top:0}
+.krPaper output{color:#8d1739;margin-left:8px}
+.krPaper input[type=range]{height:26px;margin:8px 0 16px}
+.krPaper details{padding-inline:14px;background:#f5f8f7}
+.krPaper summary{font-size:14px}
+#kEdge{border-radius:9px;color:#07584f;border-color:#b6d5cd;background:#e7f4ee}
+.krRail{gap:3px}
+/* Comparable controls, measures and tables */
+.fieldLine,.fieldPair{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:22px 0 16px}
+.fieldLine label,.fieldPair label{font-size:15px;font-weight:600;color:#263f50}
+.fieldPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:end}
+.fieldPair select{display:block;width:100%;margin-top:7px}
+.fieldLine select,.fieldPair select,#pilot select{font-size:16px}
+#sensitivity .fieldPair label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sensitivity .fieldPair select,#threshold{margin:0;width:76px;flex-shrink:0}
+.metricPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.metricPair .metric{padding:var(--space);margin:0;min-width:0}
+.metric .row{font-weight:600;gap:6px 12px;line-height:1.4}
+.metric .row b{font-size:clamp(21px,2.1vw,30px);line-height:1.15;letter-spacing:-.035em}
+.metric:last-child .row b{color:var(--teal)}
+.metric .track{border-radius:5px;height:12px}
+.metric p{font-size:15px}
+#why{padding-top:15px;border-top:1px solid #dbe1de;color:#273f51;margin-top:20px}
+#dots{grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;margin:20px 0 10px}
+#dots i{border-radius:2px}
+.tileKey{display:flex;align-items:center;gap:16px;font:500 13px system-ui;color:#334953}
+.tileKey span{display:flex;align-items:center;gap:6px}
+.tileKey span:before{content:'';width:12px;height:12px;border-radius:2px;background:#0b7a68}
+.tileKey span+span:before{background:repeating-linear-gradient(135deg,#efd1d7 0 4px,#ad3554 4px 6px)}
+#results details table{max-width:800px}
+#results :is(th,td){padding:11px 10px;text-align:right}
+#results :is(th,td):first-child{text-align:left}
+#results thead,#results tbody tr:nth-child(even){background:#f1f5f4}
+#results tbody tr:has(td){color:var(--ink)}
+/* Simulation and policy replay */
+#pilot .duo{gap:var(--gap);margin:18px 0 20px}
+#pilot .duo h3{font-size:clamp(22px,2vw,28px);margin:0 0 12px}
+#pilot .duo:first-of-type{align-items:center}
+#pilot .duo:first-of-type>div:first-child{padding:8px 0}
+#pilot .board{padding:var(--space)}
+#pilot .board svg{max-height:235px;margin:0 auto 14px}
+#pilot .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;color:#d9e6ed}
+#pilot .nums strong{font:600 clamp(19px,1.85vw,26px)/1.3 system-ui;letter-spacing:-.03em;margin-bottom:4px}
+#pilot .compare{font-size:15px;padding:var(--space);line-height:1.65}
+#pilot .compare small{color:#095f54}
+#pilot .compare:last-child small{color:#8e1a39}
+#pilot .compare:last-child .barH div{background:#a32b49}
+#pilot .compare strong{font-size:clamp(19px,1.7vw,24px)}
+#pilot .barH{height:12px}
+#hTip{margin:4px 0 0;min-height:4.75em}
+#pilot .krTable table{min-width:0}
+#pilot .krTable thead th{background:#e7eeec;color:#203d4b}
+#pilot .krTable th:first-child{max-width:none;padding-left:18px}
+#pilot .krTable :is(th,td){padding-block:10px}
+#pilot .krTable button{width:100%;margin:0;min-width:58px;max-width:110px;min-height:42px}
+#hInspect .outcomeSet{display:grid;grid-template-columns:1fr 3.2fr;align-items:center;gap:12px;border-bottom:1px solid #dfe5e4;padding:15px 0}
+#hInspect .outcomeSet>strong{color:#1c4355}
+.outcomeSet dl{display:grid;grid-template-columns:repeat(5,1fr);margin:0;gap:12px}
+.outcomeSet dl div{display:flex;flex-direction:column-reverse}
+.outcomeSet dt{font-size:14px;color:#445565}
+.outcomeSet dd{margin:0;font-size:22px;font-weight:600}
+.outcomeSet dl div:first-child dd{color:var(--teal)}
+#pilot .krPaper .row{gap:6px 12px}
+#pilot .krPaper small+.row{margin-top:16px}
+#pilot .krPaper .row b{font-size:19px}
+#hDone{color:var(--teal)}
+#pilot .krNote{max-width:none}
+
+@media(max-width:1080px){
+ #machine{gap:14px}
+ #machine article+article:before{display:none}
+ #machine .part{padding:12px}
+ #machine h3{padding:12px 10px}
+ #machine .mini{flex-wrap:wrap}
+ #views .formatPair{grid-template-columns:1fr 1fr}
+ #mapView .route{gap:25px;padding-inline:14px}
+ #mapView li+li:after{width:25px;left:-26px}
+ #mapView .route strong{font-size:14px}
+ #mapView .route span{font-size:13px}
+ header .btn{font-size:14px;padding-inline:11px}
+}
+@media(max-width:940px){
+ header{grid-template-columns:1fr 1.15fr;gap:22px}
+ #control .modes{grid-template-columns:repeat(3,1fr)}
+ #machine{grid-template-columns:1fr;gap:24px}
+ #machine article{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 1fr}
+ #machine h3{grid-column:1/-1;min-height:0;padding:12px 16px;font-size:18px}
+ #machine .part{border:0}
+ #machine .part+.part{border-left:1px solid #e1e7e9}
+ #machine article+article:before{display:block;content:'↓';left:49%;top:-27px;font-size:18px}
+ #control .readout{gap:8px}
+ #traceText{flex-basis:100%}
+ #views .formatPair{grid-template-columns:1fr}
+ #mapView .route{padding:27px 22px}
+ #mapView .route strong{font-size:16px}
+ #mapView .route span{font-size:14px}
+ #cases{grid-template-columns:repeat(3,1fr)}
+ #lab .panel .grid{grid-template-columns:1.25fr 1fr}
+ #results .metric .row{flex-direction:column;align-items:flex-start}
+ #pilot .krTable th,#pilot .krTable td{padding-inline:6px}
+ #hInspect .outcomeSet{grid-template-columns:1fr}
+ #pilot .krTable button{padding-inline:4px}
+}
+@media(max-width:820px){
+ header{grid-template-columns:1fr}
+ header h1{max-width:20ch!important;font-size:clamp(36px,7.1vw,54px)!important}
+ header .krButtons{margin-top:16px}
+ .stage{width:100%;max-width:610px;justify-self:center}
+ .krIndex{gap:12px}
+ .krIndex a{padding-inline:12px}
+ #machine .part{padding:12px 10px}
+ #machine :is(.part>strong,select){font-size:14px}
+ #machine .mini{display:block}
+ #machine .mini select{width:100%}
+ .krCols{grid-template-columns:1fr}
+ #lab .panel .grid{grid-template-columns:1fr}
+ #lab .graph svg{max-height:275px}
+ #lab .result p{min-height:0}
+ #pilot .duo{grid-template-columns:1fr}
+ #hTip{min-height:0}
+ #pilot .board svg{max-height:220px}
+ #pilot .krTable th:first-child{max-width:128px}
+ #pilot .krTable th{font-size:13px}
+ #pilot #hCompare{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #preservation .krDark p{max-width:none}
+ #gateBar{gap:26px}
+}
+@media(max-width:730px){
+ #machine article{display:flex}
+ #machine .part{padding:15px}
+ #machine .part+.part{border-left:0;border-top:1px solid #e1e7e9}
+ #machine select{font-size:16px;min-height:44px}
+ #machine .mini{display:flex}
+ #control .readout{position:static}
+ #control .readout button{flex:1;padding:9px 6px}
+ #control .modes{display:flex;position:relative;margin:0 0 16px;justify-content:flex-end}
+ #control .modes button:not(#restore){display:none}
+ #control .modes #restore{position:absolute;bottom:0;height:44px;padding:8px 10px;width:83px}
+ .scenarioHead{margin:20px 0 0;padding-right:94px}
+ #scenarioChoice{width:100%;display:block;margin-top:6px;font-size:16px;padding-inline:8px}
+ #gateBar{grid-template-columns:1fr;gap:26px}
+ #gateBar>div+div:before{content:'↓';left:48%;top:-26px;font-size:18px}
+ #views .inset{grid-template-columns:1fr;gap:6px}
+ .route{gap:23px;padding:26px 14px}
+ .route li+li:after{left:-24px;width:23px}
+ .route strong{font-size:14px}
+ .route span{font-size:13px}
+ #formats{grid-template-columns:repeat(2,1fr)}
+ #agents,#receivers,#krModes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :is(#agents,#receivers,#krModes) button:last-child{grid-column:1/-1}
+ #sensitivity .fieldPair{grid-template-columns:1fr}
+ #pilot .krTable{border:0;background:none;overflow:visible}
+ #pilot .krTable :is(table,tbody){display:block;width:100%}
+ #pilot .krTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #pilot .krTable tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;background:white;border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
+ #pilot .krTable tbody tr:has([aria-pressed=true]){border-color:#598d83}
+ #pilot .krTable tbody :is(th,td){position:static;border:0;padding:0;max-width:none}
+ #pilot .krTable tbody th:first-child{grid-column:1/-1;max-width:none;padding:0;font-size:16px}
+ #pilot .krTable td:before{display:block;content:attr(data-label);font-size:13px;color:#364f5a;margin-bottom:3px}
+ #pilot .krTable button{max-width:none;min-height:44px}
+ #pilot .krTable tbody td:has([aria-pressed=true]):before{font-weight:700}
+}
+@media(max-width:610px){
+ header small,section>small{font-size:11px;letter-spacing:.06em}
+ main h2{font-size:clamp(29px,7vw,36px)}
+ main p{font-size:16px;line-height:1.52}
+ .krIndex a{font-size:14px}
+ .krIndex b{margin-bottom:1px;font-size:16px}
+ #cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metricPair,#pilot #hCompare,.fieldPair{grid-template-columns:1fr}
+ #results .metric .row{flex-direction:row;align-items:center}
+ #results details :is(th,td){padding:9px 4px;font-size:13px;overflow-wrap:anywhere}
+ #results details table{table-layout:fixed}
+ #results th:first-child{width:42%}
+ #results details{padding-inline:12px}
+ #pilot .nums{font-size:12px}
+ #pilot .board{padding:14px 10px}
+ #pilot .board svg{font-size:18px}
+ #pilot .duo:first-of-type>div:first-child{padding:0}
+ .route,#mapView .route{grid-template-columns:1fr;gap:22px;padding:20px}
+ .route li{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 15px;gap:12px}
+ .route li+li:after,#mapView li+li:after{content:'↓';top:-24px;left:calc(50% - 12px);width:24px;font-size:18px}
+ .route li[aria-current]:before{top:calc(50% - 4px);left:-5px}
+ .route strong{font-size:16px}
+ .route span{text-align:right;font-size:14px}
+ #chain>div{text-align:left}
+ #control .readout{display:grid;grid-template-columns:1fr 1fr}
+ #control #walk,#traceText{grid-column:1/-1}
+ #control #walk{background:#0a695f}
+ #control .loop{gap:10px}
+ #control .loop button{width:100%}
+ .flowgrid>div{padding:13px 11px}
+ .flowgrid small{font-size:11px}
+ .flowgrid span{line-height:1.36}
+ #lab .graph{padding:8px 0}
+ #diagram{font-size:20px}
+ #diagram g text{font-size:17px}
+ #diagram text[font-size="15"]{font-size:19px}
+ .outcomeSet dl{grid-template-columns:repeat(3,1fr);gap:10px 5px}
+ .outcomeSet dt{font-size:13px}
+ .outcomeSet dd{font-size:20px}
+ #pilot .krButtons button{font-size:13px;padding:7px 4px}
+ .stage svg{font-size:21px}
+ .stage .row{padding:6px 10px;gap:4px}
+ .stage .row:last-child{padding:10px;grid-template-columns:3fr 1.07fr}
+ .stage #presets{gap:4px}
+ .stage button{font-size:13px;padding:8px 2px;min-height:44px}
+ .stage .cue{letter-spacing:-.03em}
+ .stage #pause{font-size:12px}
+ header .krButtons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ header .btn{display:flex;align-items:center;justify-content:center;padding:10px 6px;font-size:14px;border-radius:10px}
+ footer div{font-size:13px}
+}
+@media(max-width:380px){
+ header .krButtons{grid-template-columns:1fr}
+ .stage .cue{font-size:10px}
+ .stage button{font-size:12px}
+ .fieldLine{justify-content:space-between}
+ #field{width:100%}
+ #scenarioChoice{font-size:14px}
+ #machine .part{padding:12px}
+ #pilot .krTable tbody tr{padding:11px}
+ #pilot .nums strong{font-size:17px}
+ .krPaper label,.krPaper output{font-size:14px}
+ #dots{grid-template-columns:repeat(16,1fr)}
+ #control .flowgrid small{font-size:10px;letter-spacing:.02em}
+}
+@media(prefers-reduced-motion:reduce){main :is(button,.btn){transition:none}}
 </style>
 <nav id="siteNav" aria-label="Research companion">
 <a class="labHome" href="#" aria-label="MIND Lab home"><svg viewBox="0 0 36 36" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" fill="none"><path d="M5 25 9 8 26 5 31 23 18 31 5 25 18 16 26 5M9 8 18 16 31 23M18 16V31"/></g><g fill="currentColor"><circle cx="9" cy="8" r="3.6"/><circle cx="26" cy="5" r="3.6"/><circle cx="31" cy="23" r="3.6"/><circle cx="18" cy="31" r="3.6"/><circle cx="5" cy="25" r="3.6"/><circle cx="18" cy="16" r="4.5"/></g></svg>MIND LAB</a>
@@ -80,9 +493,7 @@
 })();
 </script>
 <main><header><div><small>Knowledge representation in physical AI &nbsp; / &nbsp; Research companion</small><h1>What must survive <em style="color:#98183b">evidence sharing?</em></h1><p>Two robots each report one observation. Did they witness two events, or did one forward the other’s report? Their counts alone cannot tell a controller whether recovery is justified.</p><div class="krButtons"><a class="btn" href="#preservation">Compare histories ↓</a><a class="btn" style="background:#123848" href="#control">Explore Figure 1 ↓</a></div></div>
-<style>
-body{background:#f6f5f1;--red:#98183b;color:#172532}nav{padding:18px 0}header{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:3%;padding:36px 0}header p{font-size:17px}header h1{font-size:clamp(45px,5.6vw,76px);line-height:1.01}header small{letter-spacing:.06em}button,.btn{border-radius:30px;transition:transform .2s,background .2s}button:hover,.btn:hover{transform:translateY(-2px)}.stage{background:radial-gradient(ellipse at 55% 46%,#264758,#0b1826 76%);border-radius:22px;box-shadow:0 18px 40px #081e3021;color:white;overflow:hidden;isolation:isolate}.stage svg{font:14px monospace}.stage .row{padding:12px 18px;background:#ffffff09;gap:8px}.stage button{background:#213545;color:white;font-size:13px;border-color:#ffffff35;padding:9px 14px}.stage button[aria-pressed=true]{background:#99efd8;color:#092534}.stage #pause{color:#d5e7ee;padding:5px 0}.stage .cue{font:13px monospace;color:#acf9e3}.stage b{color:#ffb6bc}#rigPlug,#rigSocket,#spanEnd{transition:transform .7s cubic-bezier(.25,.9,.28,1)}.stage .wire{animation-duration:2.5s}.flash{animation:pop .5s ease-out}@keyframes pop{from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}.swipe{animation:swipe 4s ease-in-out infinite alternate}@keyframes swipe{to{transform:translateX(275px)}}#control{margin-top:15px}#control h3{margin-top:36px}.circuit{margin:20px 0;background:#101f30;border-radius:15px;color:white;overflow:hidden}.circuit svg{font:15px system-ui;max-height:220px}.circuit>div{padding:16px 22px;background:#ffffff0b;font-size:15px}.circuit b{color:#91ead0}.tiles{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:15px 0}.tiles i{aspect-ratio:1;border-radius:3px;background:#0b7a68;animation:pop .45s backwards}.tiles .blocked{background:repeating-linear-gradient(135deg,#efd1d7 0 4px,#ad3554 4px 6px)}.result{background:#102438}.graph{background-color:#fcfcfa}.metric{border-radius:16px}.hero{margin:0;max-width:360px}.hero svg{max-height:240px}.hero .row{justify-content:center}.inset{display:flex;align-items:center;gap:5%;margin:26px 0}.inset>*{flex:1;min-width:0}#control .grid{gap:4%;align-items:start}#control .grid h3{margin-top:12px}#rigRoute{font:600 18px system-ui}.hot{animation:glow 1.65s ease-in-out infinite alternate}@keyframes glow{from{opacity:.5}to{opacity:1;filter:drop-shadow(0 0 6px #8bf5eb)}}@media(max-width:780px){header,.grid,#control .grid{grid-template-columns:1fr;gap:16px}.inset{display:block}.stage .row{padding:12px}.stage button{padding:8px 10px}.stage .cue{font-size:11px}.hero{margin:auto}.tabs button{font-size:13px}.circuit svg{min-height:110px}header h1{max-width:15ch}}
-</style>
+
 <div class="stage">
 <div class="row"><span class="cue">● &nbsp; R17 &nbsp; / &nbsp; INSERTION STUDY</span><button id="pause">Pause motion</button></div>
 <svg viewBox="0 0 600 355" role="img" aria-label="Animated cross section showing plug motion relative to a movable socket, and the resulting action for review">
@@ -99,59 +510,12 @@ body{background:#f6f5f1;--red:#98183b;color:#172532}nav{padding:18px 0}header{gr
 <text id="rigDepth" x="300" y="264" fill="#a0f9e0" text-anchor="middle"/><path class="wire" d="M300 272V298" stroke="#9beed9" stroke-width="2"/>
 <rect x="60" y="296" width="480" height="45" rx="22" fill="#071625" stroke="#548b93"/><circle cx="86" cy="319" r="6" fill="#87fae2" class="hot"/><text id="rigRoute" x="305" y="325" fill="#fff" text-anchor="middle"/>
 </svg>
-<div class="row"><div id="presets"><button data-mm="0">Fixed</button> <button data-mm="2">Uncertain</button> <button data-mm="9">Moving</button></div><button id="rerun">↻ Replay</button></div></div></header><style>
-header h1{font-size:clamp(39px,4.65vw,65px)!important;max-width:17ch!important}
-.krCols,.krIndex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
-.krIndex{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #c8c7bf;margin:0;padding:23px 0}
-.krIndex a{display:block;text-decoration:none;padding:0 16px;border-left:2px solid #a8b6b4;font-size:15px;color:#47515b}
-.krIndex a:hover{border-color:var(--red)}.krIndex b{display:block;margin-bottom:4px;font-size:17px}
-.krPaper,.krDark{border-radius:18px;padding:clamp(16px,2.1vw,28px);background:#fff;border:1px solid #dadad4;min-width:0}
-.krDark{background:radial-gradient(ellipse at top right,#274554,#0f202e);color:#fff;border:0}
-.krDark small,.krDark b,.krDark output{color:#94eed6}.krDark p{color:#d6e2ea}.krDark h3{color:white}
-.krButtons{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}.krButtons button{font-size:14px}
-.krHeadline{font:clamp(24px,2.25vw,34px)/1.12 Georgia,serif;display:block;margin:12px 0;letter-spacing:-.025em}
-.krRow{border-top:1px solid #b3c5cc42;padding:15px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.krRow span,.krTag{font:600 14px monospace;display:inline-block;padding:8px;border-radius:7px;letter-spacing:0}
-.krRow span{border:1px solid #8bc0d2;color:#e7f2f7;background:#294859}.krRow strong{margin-left:auto}
-.krRow span.krRepeat{border:1px dashed #fac37b;color:#ffdaa9;background:#60391770}.krRow span.krBad{color:#fff;background:#a3294a;border-color:#ffb1ba}
-.krTag{background:#e1efec;color:#056957}.krTag[data-stop=true]{color:#912640;background:#fce8ec}
-.krRail{display:flex;gap:5px;margin:10px 0 22px}.krRail i{background:#538a91;min-width:0;height:20px;border-radius:4px}
-.krRail i:nth-child(odd){background:#8bedd3}.krRail i:last-child{background:#f9bf6d}
-.krDark label,.krPaper label{display:block;margin:12px 0;font-weight:500}.krDark input,.krPaper input{width:100%;accent-color:#ba3157;cursor:pointer;display:block;margin:13px 0}
-.krDark input{accent-color:#83ebcf}.krDark output,.krPaper output{font-weight:700;float:right}
-.krDark .krNote,.krNote{font-size:14px;line-height:1.5}.krNote{color:#596067}
-.krTiles{display:flex;gap:4px;flex-wrap:wrap;margin:18px 0}.krTiles i{height:18px;width:10px;border-radius:3px;background:#95ead5}.krTiles i.alt{background:#ffc173}
-.krTable{overflow:auto;background:white;border-radius:13px;border:1px solid #d7d9d5;margin:16px 0}
-.krTable table{min-width:650px;font-variant-numeric:tabular-nums}.krTable th,.krTable td{padding:10px;text-align:center;border-bottom:1px solid #edece7}.krTable th:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
-#pilot .krTable button{font-size:14px;background:#e7f3ee;color:var(--teal);border:1px solid transparent;padding:8px 10px;border-radius:7px;white-space:nowrap}
-#pilot .krTable button[data-status=hold]{background:#eef0f3;color:#424e5a}#pilot .krTable button[data-status=early]{background:#fae5e9;color:#98183b}
-#pilot .krTable button[aria-pressed=true],#pilot .krTable button:hover{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
-.krBar{height:15px;border-radius:5px;background:#dae5e4;overflow:hidden;margin:8px 0 18px}.krBar div{background:#087360;height:100%;transition:width .3s}.krBar.red div{background:#ad2d4c}
-#pilot .board .krContact{border-top:1px solid #51616a;margin-top:16px;padding-top:12px}
-@media(prefers-reduced-motion:no-preference){body:not(.still) .krRow span,body:not(.still) .krTiles i{animation:krIn .42s ease-out both;animation-delay:var(--delay,0s)}}
-@keyframes krIn{from{opacity:.05;transform:translateX(-12px)}to{opacity:1;transform:none}}
-@media(max-width:760px){.krCols,.krIndex{grid-template-columns:1fr}.krIndex{gap:12px}.krRow strong{margin-left:0}.krRow{gap:6px}.krTable th:first-child{max-width:120px}#pilot label{display:block;margin:10px 0}}
-</style><div class="krIndex"><a href="#preservation"><b>01 &nbsp; Representation error ↗</b>Two histories look identical but require different answers.</a><a href="#results"><b>02 &nbsp; Rule error ↗</b>The record preserves the distinction, but a rule ignores it.</a><a href="#pilot"><b>03 &nbsp; Physical failure ↗</b>The selected motion misses the target. A successful motion can also lack justification.</a></div>
-<style>
-#control{padding-top:30px;scroll-margin-top:8px}#control h2{margin:8px 0}#control .lead{max-width:86ch;margin:10px 0}#control .modes{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}#control button{font-size:14px;padding:9px 14px}#control .modes button[aria-pressed=true]{background:#192d41;border-color:#192d41}#control button:focus-visible,#control input:focus-visible,#control select:focus-visible{outline:3px solid #d57928;outline-offset:3px}
-#machine{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:24px;align-items:stretch}#machine article{min-width:0;position:relative;border-radius:14px;background:white;border:1px solid #cdd4d9;--tone:#244765;box-shadow:0 4px 10px #00182e08}#machine article:nth-child(2){--tone:#07685d}#machine article:nth-child(3){--tone:#8c193b}#machine article+article:before{content:"⟶";position:absolute;left:-24px;top:46%;font-size:22px;color:#566979}
-#machine h3{background:var(--tone);color:white;display:flex;align-items:center;gap:9px;border-radius:13px 13px 0 0;margin:0;padding:14px 15px;font:650 clamp(15px,1.57vw,19px)/1.18 system-ui;letter-spacing:-.025em}#machine h3 span{font:12px monospace;color:white;border:1px solid #ffffff75;padding:4px;border-radius:5px}
-#machine .part{padding:12px 15px;border-bottom:1px solid #e6e9ed;font-size:14px}#machine .part:last-child{border:0}#machine .part>strong{display:flex;justify-content:space-between;align-items:center;color:var(--tone);margin-bottom:6px;gap:4px;font-size:15px}#machine output{font:600 12px monospace;display:block;color:#314f66;margin-top:6px;line-height:1.5}#machine label,#gateBar label{display:block;line-height:1.45;margin-top:6px}#machine select{padding:7px;width:100%;min-width:0;font-size:14px}#machine input,#gateBar input{accent-color:#007567;margin-right:5px;cursor:pointer}#machine input[type=range]{width:100%;margin:6px 0 0}#machine i{font:italic 16px Georgia}#machine .status{border-radius:6px;padding:4px 7px;background:#fbe4dc;color:#98391c;font:700 11px monospace;letter-spacing:.06em}#machine .status.pass{color:#055e53;background:#ddf5ed}#logicSvg{margin:6px auto 0;max-width:340px}#logicSvg g{transition:opacity .3s}#logicSvg .off{opacity:.39}#logicSvg text{font:600 13px system-ui}#logicSvg .wire{stroke-width:2.4}
-#gateBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px;background:#12283c;padding:20px 22px;border-radius:14px;margin-top:16px;color:white;font-size:14px}#gateBar>div{position:relative;min-width:0}#gateBar>div+div:before{position:absolute;left:-29px;top:25px;content:'→';color:#91ead0;font-size:20px}#gateBar small{color:#c0d7e6;letter-spacing:.06em}#gateBar strong{display:block;color:#9bf5d8;font:600 21px/1.2 system-ui;margin:7px 0}#gateBar .stopped strong{color:#ffc19f}#gateBar span{color:#e0e9f4}#control .loop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px dashed #647b8d;padding:15px 0;font-size:14px}#control .loop span{flex:1;min-width:210px}#sense{color:#fff;background:#07685d;border-color:#07685d}#sense:disabled{opacity:.6;cursor:default}#machine .current,#gateBar .current{box-shadow:inset 0 0 0 3px #ebad4a;border-radius:8px}#control .readout{position:sticky;top:0;z-index:4;background:#f6f5f1;padding:8px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0;color:#35465b;font-size:14px}#traceText{flex:1;min-width:200px}#control .readout button{background:#233f5c;color:white}#control details{font-size:14px}#control details p{max-width:90ch}#control .foot{font-size:13px;max-width:100%;margin:8px 0}#control .modes #restore{margin-left:auto}.stage #pause{border:0;color:#fff}#control .key{font:12px monospace;color:#6c7783}#control .mini{display:flex;gap:8px;align-items:center}#control .mini select{width:auto;flex:1}#control .mini label{margin:0}#control #runBadge{font:600 13px monospace;color:white;background:#07685d;padding:8px 13px;border-radius:20px}#control #runBadge.stop{background:#8c193b}
-@media(max-width:910px){#machine{gap:12px}#machine article+article:before{display:none}#machine .part{padding:10px}#machine h3{padding:12px 9px}#machine .part>strong{font-size:14px}}
-@media(max-width:760px){#machine,#gateBar{grid-template-columns:1fr;gap:22px}#machine article+article:before,#gateBar>div+div:before{display:block;content:'↓';left:49%;top:-26px;font-size:18px}#machine h3{font-size:18px}#machine .part{padding:13px 16px}#control .modes #restore{margin-left:0}#control .row{gap:6px}#runBadge{position:sticky;top:0}#gateBar{padding:18px}}
-</style>
+<div class="row"><div id="presets"><button data-mm="0">Fixed</button> <button data-mm="2">Uncertain</button> <button data-mm="9">Moving</button></div><button id="rerun">↻ Replay</button></div></div></header><div class="krIndex"><a href="#preservation"><b>01 &nbsp; Representation error ↗</b>Two histories look identical but require different answers.</a><a href="#results"><b>02 &nbsp; Rule error ↗</b>The record preserves the distinction, but a rule ignores it.</a><a href="#pilot"><b>03 &nbsp; Physical failure ↗</b>The selected motion misses the target. A successful motion can also lack justification.</a></div>
+
 <section id="control"><div class="row"><small>Figure 1 &nbsp; / &nbsp; Interactive framework</small><span id="runBadge" aria-live="polite"></span></div>
 <h2>Who can authorize recovery?</h2>
 <p class="lead">A peer can forward a copy or replay an old observation. An adapter can drop its context. A procedure editor can redirect recovery to a different tool. The receiving robot checks each claim against its own policy and retains the final veto.</p><details><summary>Threat model and trust assumptions</summary><p>We assume authenticated fields, stable observation identifiers and a trusted local policy. Repeating the same authenticated report is allowed. Conflicting authenticated values for one report identifier invalidate that report. Two different valid observations can still disagree about the world.</p><p>Attempt binding excludes a report marked R16 from R17. Authentication, freshness protocols and detection of inconsistent messages across receivers are outside this simulation. A compromised issuer can lie, missing reports can conceal disagreement, and several sensors can share a calibration error. The controller rechecks current limits, but cannot establish that the observations were accurate.</p></details>
-<div class="modes" id="scenarios"></div><style>
-.flowgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#304657;border-radius:14px;overflow:hidden}
-.flowgrid>div{background:#102739;color:white;padding:18px;min-width:0}.flowgrid small{color:#9bc1cc;display:block}.flowgrid strong{font-size:clamp(18px,2vw,26px);display:block;color:#8cecd6;margin-top:5px}.flowgrid .stop strong{color:#ffb9bc}.flowgrid span{font-size:14px;display:block;color:#dfebed}.flowgrid .idle strong{color:#adbdca}
-.explain{background:#e2efea;padding:14px 18px;border-left:4px solid #087063;margin:12px 0 16px;max-width:none;color:#123a38}
-.rail{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.rail b{display:inline-block;padding:6px 10px;background:#e0f1ed;color:#12554e;border-radius:5px;font:600 14px monospace}.rail b.plus{color:#8e2340;background:#f8e1e7}.rail b.unknown{background:#e2e5e8;color:#344654}
-@media(prefers-reduced-motion:no-preference){body:not(.still) .flowgrid>div,body:not(.still) .rail b{animation:enterNode .35s ease-out both;animation-delay:var(--wait,0s)}@keyframes enterNode{from{opacity:.45;transform:translateY(6px)}to{opacity:1;transform:none}}}
-@media(max-width:760px){#control .readout{position:static;gap:6px}#control .readout button{padding:8px}.flowgrid{grid-template-columns:1fr 1fr}.flowgrid>div{padding:12px}}
-</style><div class="flowgrid" id="liveGates" aria-live="polite"></div><div class="rail" id="ledger"></div><p class="explain" id="lesson"></p>
+<div class="scenarioHead"><label for="scenarioChoice">Scenario</label><select id="scenarioChoice"></select></div><div class="modes" id="scenarios"></div><div class="flowgrid" id="liveGates" aria-live="polite"></div><div class="rail" id="ledger"></div><p class="explain" id="lesson"></p>
 <div class="readout"><button id="walk">▶ Trace decision</button><button id="moreObs">+ Add observation</button><button id="flipLimit">Toggle controller veto</button><span id="traceText">Follow the highlighted steps, or change any field to recompute the decision.</span></div>
 <div id="machine">
 <article><h3><span>01</span> Agent infrastructure</h3>
@@ -193,9 +557,9 @@ header h1{font-size:clamp(39px,4.65vw,65px)!important;max-width:17ch!important}
 <path d="M78 34L212 111V241Z" fill="#991938" opacity=".07"/><path d="M78 34L212 111M78 34L212 241" stroke="#991938" stroke-dasharray="3 5"/><circle cx="78" cy="34" r="4" fill="#991938"/>
 <rect x="184" y="77" width="330" height="212" rx="14" fill="#222632"/><g fill="white" font-family="monospace" font-size="13"><text x="204" y="105">R17   /   SOCKET DISPLACEMENT</text><text x="214" y="263">Plug</text><text x="399" y="263">Socket</text></g>
 <path d="M197 182H496 M389 124V235" stroke="#afb6bf" stroke-dasharray="4 5"/><g class="plug"><path d="M237 182H288" stroke="#868e9a" stroke-width="15"/><rect x="306" y="165" width="82" height="34" fill="url(#steel)"/><rect x="269" y="154" width="75" height="56" rx="8" fill="#ad2948"/><path d="M285 159V205M297 159V205M309 159V205" stroke="#741736" stroke-width="5"/></g>
-<g class="socket"><path d="M389 139H453V225H389V202H422V162H389Z" fill="url(#steel)"/><rect x="451" y="130" width="16" height="104" rx="3" fill="#838d98"/><path d="M389 129V235" stroke="#78e6cd" stroke-width="2"/></g><path class="beam" d="M200 138H498" stroke="#7affde" opacity=".35"/></svg><div class="row"><a href="https://shop.unitree.com/products/unitree-h2" style="font-size:12px">H2 image · Unitree Robotics</a></div></div><div><small>Knowledge representation</small><h3>What survives the handoff?</h3><p>Two reports can describe one observation. Two tools with the same name can have different approvals. A robot needs to know which event occurred, which procedure applies and who authorized the response.</p></div></div><h3>One recovery, four representations</h3><div id="formats" class="tabs"></div><div class="panel" style="padding:22px"><div id="mapView" class="circuit"></div><div class="mono" id="viewname"></div><pre id="sample" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#056957"></pre><p id="tradeoff"></p></div>
+<g class="socket"><path d="M389 139H453V225H389V202H422V162H389Z" fill="url(#steel)"/><rect x="451" y="130" width="16" height="104" rx="3" fill="#838d98"/><path d="M389 129V235" stroke="#78e6cd" stroke-width="2"/></g><path class="beam" d="M200 138H498" stroke="#7affde" opacity=".35"/></svg><div class="row"><a href="https://shop.unitree.com/products/unitree-h2" style="font-size:12px">H2 image · Unitree Robotics</a></div></div><div><h2>What survives the handoff?</h2><p>Two reports can describe one observation. Two tools with the same name can have different approvals. A robot needs to know which event occurred, which procedure applies and who authorized the response.</p></div></div><h3>One recovery, four representations</h3><div id="formats" class="tabs"></div><div class="panel formatPair"><div id="mapView" class="circuit"></div><div class="sampleBox"><div class="mono" id="viewname"></div><pre id="sample" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#056957"></pre><p id="tradeoff"></p></div></div>
 <h3>Who can change the decision?</h3><p>An agent harness runs the decision process. Select an interface or authority to inspect its role.</p>
-<div id="agents" class="tabs"></div><div id="chain" class="circuit"></div><p id="responsibility" style="border-left:3px solid #991938;padding:10px 20px;background:white"></p>
+<div id="agents" class="tabs"></div><div id="chain" class="circuit"></div><p id="responsibility" class="explain"></p>
 </section>
 <script>
 window.addEventListener("DOMContentLoaded",()=>{function tabs(id,rows,show){let box=el(id);rows.forEach((r,i)=>{let b=document.createElement('button');b.textContent=r[0];b.onclick=()=>{for(let other of box.children)other.setAttribute('aria-pressed',other===b);show(r)};box.append(b)});box.firstChild.click()}
@@ -204,7 +568,7 @@ tabs('formats',[
 ['Property graph','(Approach1)-[:FALLBACK {when: "violated"}]->(Brace1)','An edge can carry the trigger directly. Store the verdict on an attempt-specific assessment so one failure cannot invalidate every attempt.'],
 ['JSON-LD','{"@context":{"ex":"https://example.org/","fallback":{"@id":"ex:fallsBackTo","@type":"@id"}},"@id":"ex:Approach1","fallback":"ex:Brace1"}','The context lets the recipient recover the resource identifier. Without identifier coercion the same value can be plain text.'],
 ['Open Knowledge Format','[Observation](../evidence/E17.md)   [Recovery](../tools/Brace1.md)','Linked notes preserve the rationale for a reviewer. Machine use requires explicit relation types, version resolution and a validated mapping.']
-],([name,sample,trade])=>{el('viewname').textContent=name+' · fallback relation only';el('sample').textContent=sample;el('tradeoff').textContent=trade});
+],([name,sample,trade])=>{el('viewname').textContent=name+' · fallback relation only';el('sample').textContent=name==='JSON-LD'?JSON.stringify(JSON.parse(sample),null,2):sample.replace('   [Recovery]', '\n[Recovery]');el('tradeoff').textContent=trade});
 tabs('agents',[['MCP inspection','The harness calls an inspection tool through the Model Context Protocol. A successful call alone says nothing about socket motion.'],['Client adapter','The Agent Client Adapter retains attempt, version, status, evidence, issuer and target, or retrieves their authenticated snapshot. Missing bindings block review.'],['A2A delegation','A peer returns an Agent2Agent task artifact. A new acquisition may corroborate the first observation. Forwarding E17 cannot do so.'],['Procedure reviewer','A maintainer may propose a new edge. A separate reviewer must approve its exact trigger and target version.'],['Local controller','The receiving controller rechecks current operating limits. No graph edge or peer report can clear motion by itself.']],r=>el('responsibility').textContent=r[1]);});
 </script><section id="lab"><small>Figure 1 &nbsp; / &nbsp; Evidence lab</small><h2>What changed between reports?</h2><p>This independent exercise isolates the evidence test in Figure 1. The procedure assumes a fixed socket. To consider realigning the plug and bracing the socket, the receiver requires two distinct observations of motion, no admissible disagreement, and all three local checks.</p>
 <div class="tabs" id="cases"></div><div class="panel"><div class="grid"><div class="graph"><svg id="diagram" viewBox="0 0 530 260" role="img" aria-label="Evidence graph"></svg></div><div class="result"><div id="status" aria-live="polite"><div class="mono" id="count"></div><h3 id="decision"></h3><p id="reason"></p></div><label><input type="checkbox" checked>Authorized proposer</label><label><input type="checkbox" checked>Approved recovery tool</label><label><input type="checkbox" checked>Current sensor readings</label></div></div></div>
@@ -265,7 +629,7 @@ at('kEdge').onclick=()=>{at('km').value=+at('kb').value*(+at('kt').value-1)+1;bo
 </script><section id="study1"><small>Study 1 &nbsp; / &nbsp; Missing context</small><h2>Can a veto recover missing context?</h2>
 <p>Filling missing fields with expected values led to 768 false reviews. The controller blocked half, leaving 384 incorrect clearances. Compare how five receivers handle the same 14,336 synthetic requests, of which 256 qualify for review.</p>
 <div class="tabs" id="receivers"></div><div class="flowgrid" id="reviewStats" aria-live="polite"></div><p class="explain" id="reviewExplain"></p>
-<details><summary>How the population was constructed</summary><p>For each of two branches, we use one matching record and six single-field mismatches. Each record has 64 patterns of visible fields. We vary proposer authority, tool approval, current readings and controller permission independently across 16 settings. One valid observation suffices. Review uses the first three checks. The fourth acts only after review. Clearances are simulated.</p><a href="control.js" download>Download control.js</a> · Run <code>node control.js</code></details></section><section id="results"><div class="grid"><div><small>Study 2 &nbsp; / &nbsp; Representation</small><h2>Which errors can a better rule prevent?</h2><p>Removing observation IDs still permits 98 of 128 eligible requests. Removing the procedure version forces all 128 to wait. We enumerate 21,952 synthetic assignments. Compare a rule that simply skips a missing check with the best rule that admits no ineligible requests.</p><label for="field">Representation &nbsp;</label><select id="field"></select><p id="why"></p></div><div aria-live="polite"><div class="metric"><div class="row">False admissions · direct rule<b id="fp"></b></div><div class="track"><div id="bad"></div></div><p>Out of 21,824 ineligible inputs. Bar scale ends at the largest observed error count (1,152).</p></div><div class="metric"><div class="row">Eligible requests retained<b id="tp"></b></div><div class="tiles" aria-hidden="true" id="dots"></div><div class="track"><div id="good"></div></div><small>Solid · retained &nbsp; Striped · held</small><p>Out of 128 eligible inputs under a zero false admission constraint.</p></div></div></div>
+<details><summary>How the population was constructed</summary><p>For each of two branches, we use one matching record and six single-field mismatches. Each record has 64 patterns of visible fields. We vary proposer authority, tool approval, current readings and controller permission independently across 16 settings. One valid observation suffices. Review uses the first three checks. The fourth acts only after review. Clearances are simulated.</p><a href="control.js" download>Download control.js</a> · Run <code>node control.js</code></details></section><section id="results"><small>Study 2 &nbsp; / &nbsp; Representation</small><h2>Which errors can a better rule prevent?</h2><p>Removing observation IDs still permits 98 of 128 eligible requests. Removing the procedure version forces all 128 to wait. We enumerate 21,952 synthetic assignments. Compare a rule that simply skips a missing check with the best rule that admits no ineligible requests.</p><div class="fieldLine"><label for="field">Representation</label><select id="field"></select></div><div class="metricPair" aria-live="polite"><div class="metric"><div class="row">False admissions · direct rule<b id="fp"></b></div><div class="track"><div id="bad"></div></div><p>Out of 21,824 ineligible inputs. The bar ends at the largest observed error count (1,152).</p><p id="why"></p></div><div class="metric"><div class="row">Eligible requests retained<b id="tp"></b></div><div class="track"><div id="good"></div></div><div class="tiles" aria-hidden="true" id="dots"></div><div class="tileKey"><span>Retained</span><span>Held</span></div><p>Out of 128 eligible inputs under a zero false admission constraint.</p></div></div>
 <p class="explain" id="boundInfo" aria-live="polite"></p><h3>What if the receiver ignores disagreement?</h3><p>Ignoring contrary support falsely admits 24 requests. Each contains two violations and one supporting observation. Accepting any violation after local checks falsely admits 2,400. Holding every request misses all 128 eligible cases. <a href="#control" id="tryConflict">Test the conflict in Figure 1 ↑</a></p><details><summary>Inspect the counts and reproduce the enumeration</summary><p>Recovery requires two admissible violations, no admissible support and all local checks. Each of three slots can be empty, report a violation, support or uncertainty, or report a violation with the wrong attempt, version or issuer authority. Three copy bits and three local checks give 7³ × 8 × 8 assignments. Each event can generate at most one copy. Copy flags on empty slots still count as distinct assignments. We group identical visible records with the same local checks. Mixed groups contain both eligible and ineligible requests. The minimum error count M sums the smaller class in each group. With no false admissions allowed, W counts every eligible member of a mixed group. Run <code>node enumeration.js</code> with <a href="enumeration.js" download>the source file</a>. These counts describe the test design, not hardware performance.</p><table><thead><tr><th>Representation</th><th>False admissions</th><th>Eligible retained</th></tr></thead><tbody id="rows"></tbody></table></details></section>
 
 <script>
@@ -297,11 +661,11 @@ data.forEach(([name,f,r],i)=>{el('field').add(new Option(name,i));el('rows').ins
 function results(){let i=+el('field').value,[name,f,r]=data[i];el('fp').textContent=f.toLocaleString('en-US');el('tp').textContent=r+' / 128';el('bad').style.width=f/1152*100+'%';el('good').style.width=r/128*100+'%';el('why').textContent=['All distinctions required by the policy remain available.','Two reports can be copies. Three qualifying reports require at least two observations under the one-copy limit.','An older attempt can look identical to the current one.','A different procedure version can look identical to the requested one.','An unauthorized issuer can look identical to an authorized one.','Pooling discards attempt, version and issuer authorization. Every eligible input then has an ineligible counterpart.'][i];const mixed=[0,9,92,92,92,44][i];el('boundInfo').textContent=mixed+' mixed groups · Minimum total errors M = '+(128-r)+' · Unavoidable holds W = '+(128-r)+'. '+(i===1?'The direct rule counts reports and makes 300 false admissions. Holding only ambiguous groups avoids all 300 and retains 98 eligible requests.':i?'Each eligible request shares its visible record with an ineligible request.':'All labels can be recovered from the visible record.')}
 el('field').value=1;el('field').onchange=results;results();
 </script><section id="sensitivity"><small>Study 3 &nbsp; / &nbsp; Overlapping evidence</small><h2>Can robots merge counts?</h2><p>Two receivers each hold a subset of six possible observations. Compare all 4,096 ordered pairs of subsets. Each report indicates motion and all local checks pass. Change the number of distinct observations required for review.</p>
-<label for="threshold">Required observations &nbsp;</label><select id="threshold"><option>2</option><option >3</option><option selected>4</option></select>
-<div class="grid" aria-live="polite"><div class="metric">Adding counts admits <b id="extra"></b> ineligible requests.<div class="track"><div id="sum"></div></div><p>A shared observation contributes twice.</p></div><div class="metric">Taking the larger count holds <b id="lost"></b> eligible requests.<div class="track"><div id="max"></div></div><p>Each robot can see evidence the other missed.</p></div></div>
-<p id="correct"></p><p>Bars show errors out of all 4,096 pairs. The exact summary keeps the set of identifiers until the threshold is met, then records that fact. A conflicting report would block review. This result assumes fixed validation criteria and no retractions. <a href="#preservation">Test both assumptions ↑</a></p>
+<div class="fieldLine"><label for="threshold">Required observations</label><select id="threshold"><option>2</option><option >3</option><option selected>4</option></select></div>
+<div class="metricPair" aria-live="polite"><div class="metric"><div class="row">False admissions · sum<b id="extra"></b></div><div class="track"><div id="sum"></div></div><p>A shared observation contributes twice.</p></div><div class="metric"><div class="row">Missed reviews · maximum<b id="lost"></b></div><div class="track"><div id="max"></div></div><p>Each robot can see evidence the other missed.</p></div></div>
+<p id="correct" class="explain"></p><p>Bars show errors out of all 4,096 pairs. The exact summary keeps the set of identifiers until the threshold is met, then records that fact. A conflicting report would block review. This result assumes fixed validation criteria and no retractions. <a href="#preservation">Test both assumptions ↑</a></p>
 <h3>How often can copies hide the distinction?</h3><p>In a separate four-slot study, each observation generates between one and a chosen maximum number of reports. Remove observation identifiers and require zero false admissions.</p>
-<div class="tabs"><label>Maximum reports per observation B <select id="copies"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label><label>Required events k <select id="copyK"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label></div><div class="rail" id="batches"></div><p id="copyloss" class="explain" aria-live="polite"></p><details><summary>Why the threshold is strict</summary><p>With no contrary support and all local checks passing, k − 1 events can account for B(k − 1) reports. Only a larger count certifies k events. Each of four slots is empty or contains one of six report classes with multiplicity 1 through B. All 16 combinations agree with the bound. The receiver cannot infer overlap between robots from this guarantee.</p></details>
+<div class="fieldPair"><label>Maximum reports per observation (B) <select id="copies"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label><label>Required events (k) <select id="copyK"><option>1</option><option>2</option><option>3</option><option selected>4</option></select></label></div><div class="rail" id="batches"></div><p id="copyloss" class="explain" aria-live="polite"></p><details><summary>Why the threshold is strict</summary><p>With no contrary support and all local checks passing, k − 1 events can account for B(k − 1) reports. Only a larger count certifies k events. Each of four slots is empty or contains one of six report classes with multiplicity 1 through B. All 16 combinations agree with the bound. The receiver cannot infer overlap between robots from this guarantee.</p></details>
 <p>Run <code>node sensitivity.js</code> with <a href="sensitivity.js" download>the study script</a> to reproduce both comparisons.</p></section>
 <script>
 function sweep(){
@@ -317,9 +681,7 @@ const [total,w]=[[[671,0],[171,0],[21,0],[1,0]],[[8080,0],[2248,486],[304,145],[
 el('batches').innerHTML=Array.from({length:k},(_,i)=>'<b class="'+(i===k-1?'plus':'')+'" style="--wait:'+i*.12+'s">Event '+(i+1)+' · '+'●'.repeat(i===k-1?1:m)+'</b>').join('');
 el('copyloss').textContent='Each dot represents one report. '+(k-1)+' prior event'+(k===2?'':'s')+' can explain up to '+(m*(k-1))+' reports. Report '+(m*(k-1)+1)+' certifies event '+k+'. With zero false admissions, the best rule retains '+(total-w).toLocaleString('en-US')+' of '+total.toLocaleString('en-US')+' eligible assignments and withholds '+w.toLocaleString('en-US')+'.'}
 el('threshold').onchange=sweep;el('copies').onchange=el('copyK').onchange=copySweep;sweep();copySweep();
-</script><section id="pilot"><style>
-#pilot .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,365px),1fr));gap:24px;margin:20px 0}#pilot .board{background:#102434;color:white;border-radius:15px;padding:16px}#pilot .board svg{font:15px system-ui;fill:#e8f5fc}#pilot .board g{transition:transform .6s ease}#pilot button{margin:3px 2px;padding:9px 13px}#pilot .nums{display:flex;justify-content:space-around;gap:8px;text-align:center;font-size:13px;flex-wrap:wrap}#pilot .nums strong{display:block;font:30px Georgia;color:#9bf2d9}#pilot .compare{padding:18px;background:white;border-radius:12px;border-top:4px solid var(--teal)}#pilot .compare:last-child{border-color:var(--red)}#pilot select{max-width:100%;font-size:16px;padding:8px}#pilot .compare strong{font-size:20px}#pilot .barH{background:#e9ecee;height:8px;border-radius:4px;margin:12px 0}#pilot .barH div{height:100%;background:var(--teal);border-radius:4px;transition:width .4s}body.still #pilot *{transition:none!important}
-</style>
+</script><section id="pilot">
 <small>Unitree H2 &nbsp; / &nbsp; MuJoCo pilot</small><h2>Can a robot succeed on insufficient evidence?</h2>
 <p>First test which motions complete an insertion. Then change the reports the receiver sees and compare its choices across the same 180 starting states.</p>
 <div class="duo"><div><h3>1. Choose a disturbance</h3><div id="hDist"></div><h3>2. Choose a response</h3><div id="hAct"></div><p id="hTip" aria-live="polite"></p></div>
@@ -331,9 +693,9 @@ el('threshold').onchange=sweep;el('copies').onchange=el('copyK').onchange=copySw
 <g id="hPad"><path d="M400 110H600" stroke="#adc0d1" stroke-width="23"/><rect x="390" y="74" width="22" height="72" rx="6" fill="#65d7bd"/></g>
 <text x="240" y="206" text-anchor="middle" fill="#adc0d1">Schematic · motion exaggerated</text></svg><div id="hNumbers" class="nums"></div><div id="hContact" class="nums krContact" aria-live="polite"></div></div></div>
 <details><summary>How we scored 720 trajectories</summary><p>Thirty seeds crossed offsets of 0 and ±5 mm with either no load or 3.5–4.5 N. All four responses shared each state. We required 10–17 mm insertion depth and radial error ≤2 mm throughout the last 100 ms. Depth, slide and radial error are means over the last 100 ms. Probe and pad impulse integrate normal contact force over the full trajectory. The display averages each measure across matched states. Impulse is not a safety threshold. With both disturbances, adding the brace to realignment reduced mean carriage travel by 7.73 mm (95% paired bootstrap interval 7.52–7.93 mm). Every loaded brace carried contact impulse. No unbraced pad did.</p><p>The fixed-base H2 used three shoulder joints and simplified wrist tools. The separated disturbance levels and advance load notice limit generalization to hardware.</p></details>
-<h3>3. Change the evidence</h3><label for="hCase">Report condition &nbsp;</label><select id="hCase"><option value="duplicate">Duplicate observation</option><option value="replay">Stale attempt</option><option value="clean">Current pair</option><option value="contradiction">Contradiction</option><option value="veto">Controller veto</option><option value="approval_revoked">Revoked approval</option></select>
-<label for="hRule"> &nbsp; Compare with &nbsp;</label><select id="hRule"><option value="count_reports">Count reports</option><option value="ignore_attempt">Ignore attempt</option><option value="always_both">Always use both</option><option value="majority">Majority vote</option><option value="hold_incomplete">Hold without refresh</option></select>
-<div aria-live="polite"><div class="duo" id="hCompare"></div><p id="hWhy"></p></div>
+<h3>3. Change the evidence</h3><div class="fieldPair"><label>Report condition<select id="hCase"><option value="duplicate">Duplicate observation</option><option value="replay">Stale attempt</option><option value="clean">Current pair</option><option value="contradiction">Contradiction</option><option value="veto">Controller veto</option><option value="approval_revoked">Revoked approval</option></select>
+</label><label>Compare with<select id="hRule"><option value="count_reports">Count reports</option><option value="ignore_attempt">Ignore attempt</option><option value="always_both">Always use both</option><option value="majority">Majority vote</option><option value="hold_incomplete">Hold without refresh</option></select></label></div>
+<div aria-live="polite"><div class="duo" id="hCompare"></div><p id="hWhy" class="explain"></p></div>
 <details><summary>What the 6,480 policy decisions measure</summary><p>Six rules × six conditions × 180 states. Each decision selects a stored trajectory or holds. These are offline replays. Two current acquisition IDs carry the same estimate and load notice. The current pair shares an estimate. A third record reverses both flags in the conflict condition. The two IDs do not establish independent sensing. The selector requests alignment above 2 mm absolute estimated offset and bracing on advance load notice. A refresh supplies a valid pair before motion. Every rule enforces revocation and veto. A hold means no insertion was attempted.</p></details><h3 id="matrix">4. Compare all 36 replay conditions</h3>
 <p>Choose a cell to inspect it against the evidence rule. Each number counts completed insertions across 180 starting states. <b>†</b> marks a rule that made all 180 selections prematurely. In the stale condition, only 30 of those 180 selections completed the insertion. A hold means no motion was selected.</p>
 <div class="krTable" role="region" tabindex="0" aria-label="Complete policy replay matrix"><table><thead><tr><th>Rule</th><th>Current</th><th>Stale</th><th>Copy</th><th>Conflict</th><th>Revoked</th><th>Veto</th></tr></thead><tbody id="hMatrix"></tbody></table></div>
@@ -369,8 +731,8 @@ const methodNames={full:'Evidence rule',ignore_attempt:'Ignore attempt',count_re
 const caseNames={clean:'Current',replay:'Stale',duplicate:'Copy',contradiction:'Conflict',approval_revoked:'Revoked',veto:'Veto'};
 function inspect(m,c){
  const r=rules[m][c],ref=rules.full[c];
- const stats=v=>v.success+' completed · '+(180-v.held-v.success)+' failed insertions · '+v.held+' held · '+v.premature+' premature · '+v.refresh+' refreshed';
- q('Inspect').innerHTML='<small>'+caseNames[c]+' reports</small><div><b>'+methodNames[m]+'</b> — '+stats(r)+'</div>'+(m==='full'?'':'<div>Evidence rule — '+stats(ref)+'</div>')+'<p class="krNote">Selected motions · '+r.align+' realignments · '+r.brace+' braces · '+r.probe_contact+' states with probe contact</p>';
+ const stats=(title,v)=>'<div class="outcomeSet"><strong>'+title+'</strong><dl>'+[[v.success,'Completed'],[180-v.held-v.success,'Failed'],[v.held,'Held'],[v.premature,'Premature'],[v.refresh,'Refreshed']].map(([n,key])=>'<div><dt>'+key+'</dt><dd>'+n+'</dd></div>').join('')+'</dl></div>';
+ q('Inspect').innerHTML='<small>'+caseNames[c]+' reports</small>'+stats(methodNames[m],r)+(m==='full'?'':stats('Evidence rule',ref))+'<p class="krNote">Selected motions · '+r.align+' realignments · '+r.brace+' braces · '+r.probe_contact+' states with probe contact</p>';
  for(const x of q('Matrix').querySelectorAll('button'))x.setAttribute('aria-pressed',x.dataset.method===m&&x.dataset.condition===c);
 }
 for(const [m,label] of Object.entries(methodNames)){
@@ -382,11 +744,12 @@ for(const [m,label] of Object.entries(methodNames)){
   btn.textContent=v.held?'Hold':v.success+(v.refresh?' ↻':v.premature?' †':'');
   btn.setAttribute('aria-label',label+' · '+condition+' · '+(v.held?'180 holds':v.success+' completed'+(v.premature?', 180 premature':v.refresh?', 180 refreshed':'')));
   btn.onclick=()=>{q('Case').value=c;q('Rule').value=m==='full'?({replay:'ignore_attempt',contradiction:'majority',duplicate:'count_reports'})[c]||'always_both':m;replay();inspect(m,c)};
-  row.insertCell().append(btn);
+  const cell=row.insertCell();cell.dataset.label=condition;cell.append(btn);
  }
 }
 function timing(){
  const d=+q('Timely').value;
+ for(const [id,n] of [['Tie',30],['Cross',31],['Every',180]])q(id).setAttribute('aria-pressed',String(n===d));
  q('Pairs').textContent=d+' / 180';q('Done').textContent=d;
  q('Rate').style.width=100*d/180+'%';
  q('Delta').textContent=(180-d)+' holds. '+(d===30?'Tied with ignoring attempt identity.':Math.abs(d-30)+(d>30?' more':' fewer')+(Math.abs(d-30)===1?' completion':' completions')+' than ignoring attempt identity.')+' No premature decisions when waiting.';
@@ -421,12 +784,17 @@ function replay(){if(paused)return;for(let name of ['rigPlug','rigSocket']){let 
 el('travel').addEventListener('input',rig);presets.forEach(b=>b.onclick=()=>{el('travel').value=b.dataset.mm;el('travel').dispatchEvent(new Event('input'));replay()});el('rerun').onclick=replay;
 el('pause').addEventListener('click',()=>{for(let name of ['rigPlug','rigSocket'])el(name).getAnimations().forEach(a=>a.cancel());el('rerun').disabled=paused});rig();replay();el('rerun').disabled=paused;
 function line(box,items,active,caption){
-let w=items.length*160;
-let svg='<svg viewBox="0 0 '+w+' 126" role="img" aria-label="'+items.flat().join(' ')+'">';
-items.forEach(([title,sub],i)=>{let x=80+i*160,c=i===active?'#99f5d9':'#e0e9f4';
-if(i)svg+='<path class="wire" stroke="#8ee6d3" stroke-width="2" d="M'+(x-105)+' 62h46"/><path fill="#8ee6d3" d="M'+(x-66)+' 56l9 6-9 6Z"/>';
-svg+='<g transform="translate('+x+' 62)"><rect x="-55" y="-36" width="110" height="72" rx="12" stroke="'+c+'" fill="'+(i===active?'#17564f':'#213548')+'"/><circle class="'+(i===active?'hot':'')+'" cy="-36" r="5" fill="'+c+'"/><text text-anchor="middle" fill="'+c+'" font-weight="600" y="-3">'+title+'</text><text text-anchor="middle" y="18" font-size="12" fill="white">'+sub+'</text></g>'});
-el(box).innerHTML=svg+'</svg><div>'+caption+'</div>';flash(el(box))}
+ const host=el(box), list=document.createElement('ol'), note=document.createElement('div');
+ list.className='route';
+ items.forEach(([title,sub],i)=>{
+  const step=document.createElement('li'), label=document.createElement('strong'), meaning=document.createElement('span');
+  label.textContent=title; meaning.textContent=sub;
+  if(i===active) step.setAttribute('aria-current','step');
+  step.append(label,meaning); list.append(step);
+ });
+ note.textContent=caption;
+ host.replaceChildren(list,note);flash(host)
+}
 function showMap(i){line('mapView',[[['Approach1','subject'],['fallsBackTo','predicate'],['Brace1','object']],[['Approach1','procedure'],['Fallback','if violated'],['Brace1','tool']],[['Approach1','@id'],['fallback','@type = @id'],['ex:Brace1','reference']],[['Approach1','linked note'],['Recovery','typed link'],['Brace1','tool note']]][i],1,['Which observation triggered the fallback? The triple names a candidate.','The trigger belongs on the edge. Its verdict belongs to one attempt.','The context tells the receiver to interpret this value as a link.','The procedure note links to evidence and a tool. Their roles must remain distinct.'][i])}
 function chain(i){line('chain',[[i===2?'A2A':'MCP',i===2?'peer result':'tool result'],['Adapter','check fields'],['Reviewer','check policy'],['Controller','check limits']],[0,1,0,2,3][i],['A successful call can return an old frame.','Missing attempt? Retrieve the trusted record or hold.','A new message can still cite an existing frame.','A revised tool needs its own approval.','Review eligibility leaves the final decision here.'][i])}
 for(let [name,fn] of [['formats',showMap],['agents',chain]]){[...el(name).children].forEach((b,i)=>b.addEventListener('click',()=>fn(i)));fn(0)}
@@ -477,11 +845,17 @@ function evaluate(){
  put('lesson',(conflict?'A definite observation on each side blocks both branches. Adding more observations cannot outvote the contradiction within this fixed evidence set.':rejected?'The receiver excludes B. '+rejected+'.':kind==='copy'?'Both reports identify E17. Forwarding the same acquisition adds no evidence.':count('?')?'An unresolved interval neither counts toward the threshold nor vetoes a definite verdict.':'The receiver needs '+k+' distinct observation'+(k===1?'':'s')+' on one side of the tolerance and none on the other.')+' '+(!J?whyJ:!G?whyG:!L?(target==='Brace@2'&&!approved?'Editing the fallback edge does not grant permission to use Brace@2. Only the receiver can approve it.':whyL):!clear?'Review succeeded. The controller independently vetoed motion. Restore operating limits to compare the same evidence.':'The receiver rechecks approvals and readings before simulated actuation.'));
 
  steps=[['srcBox','Report B arrives as '+$('sourceState').textContent+'.'],['adapterBox',$('adapterState').textContent],['harnessBox',$('harnessState').textContent],['modelBox','The estimated travel interval is ['+lo+', '+hi+'] mm.'],['assumeBox','Approach v1 allows at most '+tau+' mm of socket travel.'],['ruleBox',$('historyState').textContent],['evBox',whyJ],['prBox',whyG],['locBox',whyL],['reviewBox',$('reviewNote').textContent],['limitBox',D?$('limitTitle').textContent:'An ineligible proposal never reaches the controller.'],['outputBox',result+' · '+$('nextStep').textContent]];
- [...$('scenarios').children].forEach((b,i)=>{if(i<runs.length){let cfg={...defaults,...runs[i][1]};b.setAttribute('aria-pressed',!extra&&fields.every(k=>String(cfg[k])===String(typeof cfg[k]==='boolean'?on(k):val(k))))}})
+ [...$('scenarios').children].forEach((b,i)=>{if(i<runs.length){let cfg={...defaults,...runs[i][1]};b.setAttribute('aria-pressed',!extra&&fields.every(k=>String(cfg[k])===String(typeof cfg[k]==='boolean'?on(k):val(k))))}});
+ $('scenarioChoice').value=String([...$('scenarios').children].findIndex(b=>b.getAttribute('aria-pressed')==='true')).replace('-1','');
 }
 function setCase(i){extra=0;for(let [k,v] of Object.entries({...defaults,...runs[i][1]})){if(typeof v==='boolean')$(k).checked=v;else $(k).value=v}$('travel').dispatchEvent(new Event('input',{bubbles:true}));if(!paused)$('rerun').click()}
 runs.forEach(([title],i)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>setCase(i);$('scenarios').append(b)});
 let reset=document.createElement('button');reset.id='restore';reset.textContent='↺ Reset';reset.onclick=()=>setCase(0);$('scenarios').append(reset);
+const choice=$('scenarioChoice');
+choice.add(new Option('Custom settings',''));
+choice.options[0].disabled=true;
+runs.forEach(([name],i)=>choice.add(new Option(name,String(i))));
+choice.onchange=()=>setCase(+choice.value);
 fields.forEach(id=>$(id).addEventListener('input',()=>{if(['travel','radius','tol'].includes(id))extra=0;evaluate()}));
 $('sense').onclick=()=>{if(extra<3)extra++;evaluate()};
 $('walk').onclick=()=>{if(pointer===steps.length-1){resetTrace();return}if(pointer>=0)$(steps[pointer][0]).classList.remove('current');let [id,note]=steps[++pointer];$(id).classList.add('current');const pos=$(id).getBoundingClientRect();if(pos.top<100||pos.bottom>innerHeight)$(id).scrollIntoView({behavior:paused?'instant':'smooth',block:'center'});put('traceText',(pointer+1)+' / '+steps.length+' · '+note);put('walk',pointer===steps.length-1?'Finish':'Next step →');};
