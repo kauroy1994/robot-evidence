@@ -1,0 +1,101 @@
+/* Companion to the control and recovery paper. */
+#introKR{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);align-items:center;gap:clamp(22px,4vw,58px);padding:clamp(32px,5vw,74px) 0}
+#introKR h1{font-size:clamp(42px,4.65vw,66px)!important;line-height:1.01;letter-spacing:-.045em;max-width:none!important;margin:20px 0}
+#introKR em{color:#911936}
+#introKR p{font-size:clamp(16px,1.32vw,18px);line-height:1.56}
+#introKR .btn:last-child{background:#123848;color:white}
+#routeBox{position:relative;background:radial-gradient(ellipse at 48% 25%,#1b4052,#0b2333 78%);color:#edf8fa;border-radius:20px;box-shadow:0 12px 28px #14293617;min-width:0;overflow:hidden}
+.routeTop,.routeFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 5%;border-bottom:1px solid #ffffff20}
+.routeTop span{font:600 12px/1.4 monospace;text-transform:uppercase;letter-spacing:.11em;color:#8de3cf}
+#routeBox button{background:#ffffff08;color:#f4fbfc;border:1px solid #ffffff38;padding:8px 4px;border-radius:9px;font-size:14px;font-weight:560;min-width:0}
+#routeBox #routePause{font-size:13px;min-height:36px;padding:7px 10px}
+#routeBox button:hover{background:#ffffff1c;border-color:#fff}
+#routeBox button[aria-pressed=true]{background:#a2ebdb;color:#123849;border-color:#a2ebdb}
+#routeBox svg{width:100%;display:block;margin:0;font-family:system-ui,sans-serif}
+#routeBox .edge,#routeBox .gsymbol>*{stroke:#527283;transition:stroke .3s}
+#routeBox .gsymbol>*{fill:#132e40;stroke-width:1.7}
+#routeBox[data-route=continue] .pos,#routeBox[data-route=recover] .neg,#routeBox .policy,#routeBox[data-review=yes] .exit{stroke:#8ce4d1}
+#routeBox[data-route=conflict] :is(.pos,.neg),#routeBox[data-veto=yes] .gsymbol .exit{stroke:#ffa3b8}
+#routeBox[data-route=continue] .edge.pos,#routeBox[data-route=recover] .edge.neg,#routeBox[data-review=yes] .edge.exit{stroke-dasharray:7 7;animation:flowKR 1.15s linear infinite}
+@keyframes flowKR{to{stroke-dashoffset:-42}}
+body.still #routeBox .edge{animation-play-state:paused!important}
+.routeFoot{justify-content:start;padding-block:14px;border-top:1px solid #ffffff20;color:#d8e9ef;line-height:1.4;font-size:14px;min-height:72px}
+.routeFoot strong{font:normal 27px/1.1 Georgia,serif;color:#9be9d6;min-width:105px}
+[data-route=conflict] .routeFoot strong,[data-veto=yes] .routeFoot strong{color:#ffb6c7}
+#routeModes,#jointPresets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:16px 4%}
+.gapKR,.rigKR,.jointGrid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(18px,4vw,60px);align-items:center}
+.gapKR{padding:34px 0;border-top:1px solid var(--line)}
+.gapKR h2{font-size:clamp(31px,3vw,44px);line-height:1.09;margin:12px 0 0}
+.gapKR p{font-size:16px;margin:0}
+.gapKR p+p{margin-top:12px}
+.rigKR{margin:26px 0 34px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+#control .rigKR .stage{width:100%;min-width:0}
+#control .rigKR .stage button{margin:0;padding:7px 3px}
+#control .stage .cue{letter-spacing:0}
+#control .stage .row{margin:0}
+#control .stage svg{width:100%;display:block}
+#control .rigKR .stage .row:first-child{display:flex}
+#control .rigKR h3,.jointBlock h3{margin:12px 0;font-size:clamp(27px,2.3vw,34px);line-height:1.15}
+.jointGrid{gap:18px;align-items:stretch;margin-top:26px}
+.jointBlock{padding:clamp(18px,2.2vw,30px);border:1px solid #d1dcda;border-radius:16px;background:#fff;min-width:0}
+.jointBlock p,.verifyKR p{font-size:15px}
+#jointMatrix,#jointInputs{display:grid;grid-template-columns:1.48fr repeat(4,minmax(0,1fr));align-items:stretch;gap:6px;margin:20px 0}
+#jointMatrix strong{grid-column:2/-1;text-align:center;color:#26495b;font-size:14px}
+#jointMatrix strong:nth-child(3){grid-column:1;align-self:center;text-align:left}
+#jointMatrix span,#jointInputs span{align-self:center;text-align:center;font-size:14px;font-weight:600;color:#385567}
+#jointInputs span{text-align:left}
+#jointMatrix button,#jointInputs button,#jointPresets button{padding:6px 2px;border:1px solid #ccdbd8;border-radius:8px;color:#154355;background:#f6faf9;font-size:15px;margin:0;min-width:0;line-height:1.25}
+#jointMatrix button{background:#e7f5f1;font:600 17px/1.2 system-ui}
+#joint :is(#jointMatrix,#jointInputs,#jointPresets) button:hover{border-color:#086a5c}
+#joint :is(#jointMatrix,#jointInputs,#jointPresets) button[aria-pressed=true]{background:#096858;border-color:#096858;color:white}
+#joint #jointInputs button[data-row="1"][aria-pressed=true],#joint #jointInputs button[data-row="3"][aria-pressed=true]{background:#921b3d;border-color:#921b3d}
+#jointFormula,#jointResult{font-size:15px;color:#184648;background:#eaf5f2;border-radius:10px;padding:14px 16px;line-height:1.5}
+#jointResult{background:#102d3e;color:#e0eef3}
+#jointResult strong{font:normal 25px/1.5 Georgia,serif;color:#a6ebdc}
+#jointPresets{padding:0;margin-top:14px}
+#jointPresets button{font-size:14px}
+.verifyKR{display:flex;align-items:center;gap:12px 24px;justify-content:space-between;background:#f0efea;border-left:4px solid #92213e;padding:20px 24px;border-radius:0 12px 12px 0}
+.verifyKR button{background:#113547;color:white;border-radius:9px;padding:12px 18px;margin:0;flex-shrink:0}
+.verifyKR p{margin:6px 0 0;max-width:68ch}
+.formulaKR{font:22px/1.45 Georgia,serif}
+#materials{border-top:1px solid var(--line)}
+#materials a{color:#831537}
+@media(max-width:950px){
+ #introKR{gap:20px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+ #introKR h1{font-size:clamp(36px,4.5vw,44px)!important}
+ #routeModes{gap:5px}
+ #routeModes button,#jointInputs button{font-size:13px}
+ .routeFoot{padding-inline:4%;font-size:13px}
+ .routeFoot strong{min-width:auto;font-size:23px}
+ #jointMatrix,#jointInputs{gap:4px}
+ #jointInputs span,#jointMatrix strong{font-size:12px}
+ .jointGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:800px){
+ #introKR,.gapKR,.rigKR,.jointGrid{grid-template-columns:1fr;gap:20px}
+ #introKR h1{font-size:clamp(38px,7.3vw,51px)!important}
+ #routeBox{width:100%;max-width:580px;justify-self:center}
+ .verifyKR{flex-direction:column;align-items:start}
+ .gapKR{padding:28px 0}
+ .jointBlock{padding:20px}
+ #jointMatrix,#jointInputs{gap:6px}
+ #jointMatrix strong,#jointInputs span{font-size:14px}
+}
+@media(max-width:480px){
+ #introKR .krButtons{display:grid;grid-template-columns:1fr 1fr}
+ #introKR .btn{display:grid;place-items:center;font-size:14px;padding:10px 6px}
+ #routeBox .routeTop span{font-size:11px;letter-spacing:.04em}
+ #routeBox .routeTop{padding:10px 4%}
+ #routeBox #routePause{font-size:12px}
+ #routeBox svg text{font-size:18px}
+ #routeBox svg text[font-size="14"]{font-size:14px}
+ #routeBox #routeModes button{font-size:12px}
+ #routeModes{padding:12px 3%}
+ .routeFoot{min-height:86px}
+ .jointBlock{padding:15px}
+ #jointMatrix,#jointInputs{grid-template-columns:1.7fr repeat(4,minmax(0,1fr));gap:4px}
+ #jointMatrix strong,#jointInputs span{font-size:12px;overflow-wrap:anywhere}
+ #jointPresets{grid-template-columns:1fr 1fr}
+ .verifyKR{padding:17px}
+}
+@media(prefers-reduced-motion:reduce){#routeBox .edge{animation:none!important}}

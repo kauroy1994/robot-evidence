@@ -1,23 +1,46 @@
 # A Knowledge Representation Framework for Secure and Robust Control and Recovery in Physical AI
 
-**Which distinctions must a receiver preserve to decide whether a recovery is justified, both now and after another agent shares evidence?**
+**Kaushik Roy and Ashraf Abdul-Muumin** · MIND Lab, The University of Alabama
 
-[Interactive framework](https://kauroy1994.github.io/robot-evidence/#control) · [Compare histories](https://kauroy1994.github.io/robot-evidence/#preservation) · [H2 pilot](https://kauroy1994.github.io/robot-evidence/#pilot) · [Policy matrix](https://kauroy1994.github.io/robot-evidence/#matrix)
+[Interactive companion](https://kauroy1994.github.io/robot-evidence/) · [Framework](https://kauroy1994.github.io/robot-evidence/#control) · [Joint state explorer](https://kauroy1994.github.io/robot-evidence/#joint) · [Experiments](https://kauroy1994.github.io/robot-evidence/#study1) · [Unitree H2](https://kauroy1994.github.io/robot-evidence/#pilot)
 
-## Scientific claims
+## Research problem
 
-1. **A representation can lose a decision.** A report names an assertion. An acquisition identifies the event behind it. With two required violations, two copies of the same event and reports of two distinct events demand different decisions. Removing identity can leave the receiver with identical records. The receiver checks the issuer and scope before counting, then checks procedure, local approval and controller permission separately.
-2. **A present answer can lose a future decision.** At threshold two, {E17} and {E18} both lead to a hold. Merging {E18} qualifies only the first. With fixed approval and arbitrary overlap, an exact recovery summary distinguishes every set below threshold until contrary support arrives. At threshold it retains a reached state. Support blocks recovery. For six IDs and threshold four there are 1 + 6 + 15 + 20 + 2 = 44 states, requiring six bits for an index. This excludes the dictionary and audit history.
-3. **A successful motion can conceal a review error.** In the offline H2 replay, the count-reports rule completes all 180 duplicate cases prematurely. The same completion count can result from waiting for corroboration. Score decision quality and physical outcome separately.
+A robot acts under assumptions about its surroundings. When one fails, the robot must determine whether a recovery applies and whether it may invoke it. A planner, monitor and controller can each hold a different view of the same execution.
+
+Knowledge graphs can express procedures and observations. Provenance records identify sources. Agent interfaces deliver information, and local policies restrict actions. These capabilities leave an information requirement unresolved. **Which distinctions must survive translation and exchange for the receiver to recover the same action decisions as it could from the full history?**
+
+The distinction matters twice. Two executions can look identical to a receiver even though only one qualifies for review. Conversely, two executions can agree on all available actions today and diverge after the same evidence arrives. The second problem persists even if every present decision was preserved.
+
+## Framework
+
+1. **Represent the request.** Each attempt uses a procedure version and tests an assumption. A procedure identifies the planned operation and its fallback. An edit can change the proposed tool without granting permission to use it.
+2. **Validate before counting.** The receiver checks authenticated report fields, scope, issuer and model permission. It then forms sets of acquisition IDs supporting or violating the assumption. A repeated delivery adds no ID. An uncertain reading adds neither sign. Definite evidence on both sides blocks both branches.
+3. **Separate review and clearance.** A branch must satisfy corroboration, the procedure relation and local authority. The controller retains a separate veto. A correct review decision does not establish physical safety.
+
+[Definitions, assumptions and proof sketches](ANALYSIS.md) cover decision equivalence, finite-population errors, overlapping additions and retractions.
+
+## What the results establish
+
+| Question | Result under the stated assumptions |
+|---|---|
+| How much state preserves both branches? | Four special states and each nonempty single-sign set below its own threshold. With four IDs and both thresholds at two the minimum is 12 states, requiring four bits for an index. |
+| Can a controller repair missing context? | In 14,336 assignments, default substitution gave 768 false reviews. The independently varied controller bit left 384 incorrect clearances. |
+| Which missing fields force errors? | With acquisition IDs removed, a rule allowing zero false admissions can retain 98 of 128 eligible inputs. With attempt, procedure version or issuer permission removed individually, it retains none. |
+| When do counts fail? | At threshold four, summing local counts falsely admitted 395 of 4,096 pairs. Taking the maximum missed 1,070. The exact merge agreed with union on every pair. |
+| Does completion imply admissibility? | On duplicate evidence, counting reports completed 180 insertions while selecting all 180 motions prematurely. The reference obtained corroboration before selecting the same successful responses. |
+
+These are exact counts on specified finite populations and comparisons on stored simulated trajectories. They are not estimates of deployment error rates.
 
 ## Reproduction map
 
-Use Node.js 18 or newer. No packages, API keys or network calls are needed to run the enumerations. Open [index.html](index.html) locally for the interactive companion.
+Use Node.js 18 or newer. No packages, API keys or network calls are needed to run the enumerations. To explore offline, keep the scripts and stylesheet beside [index.html](index.html) and open it in a browser. The optional robot photograph is loaded from Unitree.
 
 ```bash
 node control.js
 node enumeration.js
 node sensitivity.js
+node joint.js
 node verify.cjs
 ```
 
@@ -26,24 +49,23 @@ node verify.cjs
 | Figure 1 and Table 1 | [Framework](https://kauroy1994.github.io/robot-evidence/#control) and [formats](https://kauroy1994.github.io/robot-evidence/#views). Conceptual mappings, not tests of deployed protocols. |
 | Figures 2–4 | Insertion schematic, [graph views](https://kauroy1994.github.io/robot-evidence/#views) and [evidence lab](https://kauroy1994.github.io/robot-evidence/#lab) in index.html. |
 | Figures 5–6 and Proposition 1 | [History comparisons](https://kauroy1994.github.io/robot-evidence/#preservation) and [verify.cjs](verify.cjs) compare future-answer vectors with exact summary states for all thresholds 1–6 on six IDs. |
+| Joint corollary · Appendix C.4 | [joint.js](joint.js) enumerates both signs, all 16 threshold pairs and all 256 × 256 history–addition pairs per setting. [Run it in the browser](https://kauroy1994.github.io/robot-evidence/#joint). |
 | Table 2 · Study 1 | [control.js](control.js) enumerates 14,336 assignments. Default substitution gives 768 false reviews and 384 incorrect clearances. |
 | Table 3 · Study 2 | [enumeration.js](enumeration.js) groups 21,952 assignments. M minimizes total errors. W minimizes missed eligible cases at zero false admissions. |
 | Tables 4–5 · Study 3 and Proposition 2 | [sensitivity.js](sensitivity.js) enumerates 16 copy settings and 4,096 ordered subset pairs per merge threshold. [verify.cjs](verify.cjs) independently evaluates Appendix D’s multiplicity recurrence and closed-form overlap counts. |
-| Table 6 · H2 | [Intervention explorer](https://kauroy1994.github.io/robot-evidence/#pilot). The 16 aggregate cells come from paired.csv via brace.py in the private experiment repository. |
+| Table 6 · H2 | [Intervention explorer](https://kauroy1994.github.io/robot-evidence/#pilot). The 16 motion summaries and 36 replay cells in [pilot.js](pilot.js) are public aggregates. Run `node pilot.js` to emit JSON. |
 | Reader Appendix D · slot alphabet | [enumeration.js](enumeration.js) defines seven slot states, copy flags and local checks. Empty-slot masks remain distinct assignments. |
-| Reader Appendix E · policy, controller and contact tables | The private brace_analysis.py computes the profiles and paired bootstrap. The private report.cjs checks the raw rows and generates tables.tex and refresh.csv. Controller gains are fixed model inputs. [Matrix](https://kauroy1994.github.io/robot-evidence/#matrix) and [refresh sensitivity](https://kauroy1994.github.io/robot-evidence/#refresh) display the aggregate findings. |
+| Reader Appendix E · policy, controller and contact tables | The replay uses six policies on six report conditions. See [scoring and paired inference](ANALYSIS.md#simulation-and-replay). [Matrix](https://kauroy1994.github.io/robot-evidence/#matrix) and [refresh sensitivity](https://kauroy1994.github.io/robot-evidence/#refresh) display the aggregate findings. |
 
 The verifier exits with an error on mismatch. Study 1 and 2 include numerical regression checks. The general formulas for Study 3 are evaluated separately from exhaustive enumeration. Finite tests supplement the proofs. The public repository does not include the private simulation code or row-level archive.
 
-## Assumptions and failure boundaries
+## Scope and failure boundaries
 
-The merge claim concerns one fixed recovery request, stable validation, attainable subsets, and additions of validated evidence. With k = 2, both {u,v} and {u,v,w} map to reached. Retracting u leaves only the second eligible. A change in trust or tolerance may likewise require earlier records. A receiver cannot establish authentication, sensor independence or the absence of suppressed reports from a summary alone.
-
-With no support, passing local checks and all groupings feasible, m valid violation reports certify k acquisitions exactly when m > B(k − 1), where B limits reports per acquisition. A known copy cap provides a lower bound on cardinality. It does not identify overlap with future reports.
+The receiver trusts its local policy, authentic bindings and stable acquisition identifiers. A malicious or faulty source can suppress a report, and multiple observations may share a calibration error. The framework characterizes decisions on the available validated record. It does not establish authentication, cross-receiver agreement or sensor accuracy. Retractions and policy changes can require the original assertions. See [counterexamples](ANALYSIS.md#when-the-assumptions-change).
 
 ## Unitree H2 simulation
 
-The pilot panel embeds aggregate MuJoCo 3.3.7 results. Its schematic illustrates the response and does not replay recorded joint motion. Thirty matched seeds × three lateral offsets × two loads × four responses give 720 trajectories. Each entry counts successful insertions during the final 100 ms (10–17 mm depth and at most 2 mm radial error).
+The pilot panel displays aggregate MuJoCo 3.3.7 results. Its schematic illustrates the response and does not replay recorded joint motion. Thirty matched seeds × three lateral offsets × two loads × four responses give 720 trajectories. Success requires 10–17 mm depth and at most 2 mm radial error at every sample in the final 100 ms.
 
 | Disturbance | Insert only | Realign | Brace | Both |
 |---|---:|---:|---:|---:|

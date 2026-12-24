@@ -70,4 +70,44 @@ for(let k=1;k<=6;k++) {
   }
   assert.equal(byAnswers.size,2+sum(k,i=>C(6,i)));
 }
-console.log('PASS — Studies 1 and 2, 16 copy settings, 3 overlap thresholds, 6 finite-state checks.');
+
+// Corollary, Appendix C.4. Check both branches including same-ID conflict.
+const joint = require('./joint.js');
+const results = joint.verify();
+assert.equal(results.evaluations,1048576);
+assert.deepEqual(results.matrix,[[4,8,14,18],[8,12,18,22],[14,18,24,28],[18,22,28,32]]);
+assert.equal(joint.state(1,1,1,1),'conflict');
+assert.equal(joint.decision(joint.merge('-1','-1',2,2)),'Hold');
+assert.equal(joint.decision(joint.merge('-1','-2',2,2)),'Recover');
+assert.equal(joint.decision(joint.merge('+1','+2',2,2)),'Continue');
+
+// Appendix E. Public aggregate regression checks, not a MuJoCo rerun.
+const {cells,rules,outcomes} = require('./pilot.js');
+assert.equal(Object.keys(cells).length,16);
+let trajectories = 0, decisions = 0;
+for(const [id,cell] of Object.entries(cells)) {
+  const [shift,load,align,brace]=numbers(id);
+  assert.equal(cell.n, shift ? 60 : 30);
+  assert.equal(cell.success, (!shift||align)&&(!load||brace) ? cell.n : 0);
+  if (!brace) assert.equal(cell.brace_Ns,0);
+  if (load && brace) assert(cell.brace_Ns>0);
+  trajectories += cell.n;
+}
+assert.equal(trajectories,720);
+for(const [name,row] of Object.entries(rules)) {
+  for(const [cond,v] of Object.entries(row)) {
+    const stale = cond==='replay', copy = cond==='duplicate', conflict = cond==='contradiction';
+    const premature = stale && name==='ignore_attempt' || copy && name==='count_reports' || conflict && name==='majority';
+    const hold = cond==='veto'||cond==='approval_revoked'||(conflict&&!premature)||((stale||copy)&&name==='hold_incomplete');
+    assert.equal(v.held,hold?180:0);
+    assert.equal(v.premature,premature?180:0);
+    assert.equal(v.refresh,(stale||copy)&&!hold&&!premature?180:0);
+    assert.equal(v.success,hold?0:stale&&premature?30:180);
+    const score = outcomes(v);
+    assert.equal(score.failed,stale&&premature?150:0);
+    assert.equal(score.successRate===null,hold);
+    decisions += v.held+score.selected;
+  }
+}
+assert.equal(decisions,6480);
+console.log('PASS | Studies 1–3, recovery-only states, 1,048,576 joint checks, 16 motion cells and 36 replay cells.');
